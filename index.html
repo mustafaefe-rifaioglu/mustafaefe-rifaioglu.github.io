@@ -434,8 +434,6 @@ const RED=M(0xff4b33,{emissive:0xff4b33,emissiveIntensity:.9,roughness:.4}),ar=n
 {const sh=new T.CylinderGeometry(.02,.02,.4,16);sh.rotateZ(Math.PI/2);ar.add(mesh(sh,RED,-.03,0,0));const cn=new T.ConeGeometry(.055,.14,24);cn.rotateZ(-Math.PI/2);ar.add(mesh(cn,RED,.23,0,0))}ar.position.y=PY+.01;sens.add(ar);
 
 /* mainframe outline for the last chapter */
-const frameMat=new T.LineBasicMaterial({color:0x9a9ea8,transparent:true,opacity:0});
-const frame=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(.98,2.05,.98)),frameMat);frame.position.set(1.3,1.17,0);pivot.add(frame);
 
 /* ===== one particle system that every chapter reshapes ===== */
 const N=3600;let sd=8054;const rnd=()=>{sd=(sd*16807)%2147483647;return(sd-1)/2147483646};
@@ -449,6 +447,14 @@ const cloud=new T.Points(pg,ptsMat);cloud.frustumCulled=false;cloud.renderOrder=
 const bits=new Uint8Array(96);for(let i=0;i<96;i++)bits[i]=(i%32)<5?0:(rnd()>.45?1:0);
 const bitAt=(x,t)=>bits[((Math.floor(x*5-t*7)%96)+96)%96];
 let th=0,tt=RM?3:0,phiM=0;const thAt=t=>.9*t-(.7/.33)*Math.cos(.33*t)+2.12;const phAt=t=>thAt(t)+Math.PI;const mgP=new T.Vector3(),hb=[0,0,0];let msc=1,mcs=1,msn=0;
+const CAR=(()=>{const c=document.createElement('canvas');c.width=200;c.height=100;const g=c.getContext('2d');g.strokeStyle='#fff';g.lineWidth=2.5;g.lineJoin='round';
+ g.beginPath();g.moveTo(12,70);g.lineTo(12,56);g.quadraticCurveTo(14,46,30,44);g.lineTo(58,40);g.quadraticCurveTo(76,22,100,20);g.lineTo(130,20);g.quadraticCurveTo(148,22,160,40);g.lineTo(180,44);g.quadraticCurveTo(190,48,190,58);g.lineTo(190,70);g.lineTo(165,70);g.moveTo(135,70);g.lineTo(65,70);g.moveTo(35,70);g.lineTo(12,70);g.stroke();
+ g.beginPath();g.moveTo(66,41);g.quadraticCurveTo(80,27,100,26);g.lineTo(108,26);g.lineTo(108,41);g.closePath();g.moveTo(116,26);g.lineTo(128,26);g.quadraticCurveTo(142,28,152,41);g.lineTo(116,41);g.closePath();g.stroke();
+ for(const wx of[50,150]){g.beginPath();g.arc(wx,72,13,0,7);g.stroke();g.beginPath();g.arc(wx,72,4,0,7);g.stroke()}
+ g.beginPath();g.moveTo(6,88);g.lineTo(194,88);g.stroke();
+ const d=g.getImageData(0,0,200,100).data,P=[];for(let y=0;y<100;y++)for(let x=0;x<200;x++)if(d[(y*200+x)*4+3]>140)P.push(x/200-.5,.5-y/100);return Float32Array.from(P)})(),NCAR=CAR.length/2;
+const RC=11,RF=3.4,RFL=5.6,riseAt=a=>a>0?.42*a*a+.25*a:0;
+const rocketRise=t=>{const tc=t%RC;return tc>RF&&tc<RF+RFL?riseAt(tc-RF):0};
 const QN=6,NODES=[-2.2,-.75,.7,2.15],ca=Math.cos(.45),sa=Math.sin(.45);
 const shape=(k,i,t,dt,o)=>{
  if(k===0){const l=lines[i%nL];let j=fi[i];const d=fd[i];while(j<l.n-2&&l.cl[j+1]<d)j++;fi[i]=j;const f=Math.min(1,(d-l.cl[j])/Math.max(1e-6,l.cl[j+1]-l.cl[j])),s=l.S[j];
@@ -464,7 +470,8 @@ const shape=(k,i,t,dt,o)=>{
    o[0]=x;o[1]=.9+(w?-sep:sep)+.06*Math.cos(tw);o[2]=.06*Math.sin(tw);const b=bit?1:.32;o[3]=b;o[4]=b*.95;o[5]=b*.9}
   else{const nx=NODES[i%4],f=Math.floor(r1[i]*6),a=r2[i]-.5,b=r3[i]-.5,h=.19;let x=a*2*h,y=b*2*h,z=(f&1?1:-1)*h;if(f>3){x=(f&1?1:-1)*h;z=a*2*h}else if(f>1){y=(f&1?1:-1)*h;z=b*2*h}
    o[0]=nx+x;o[1]=.9+y;o[2]=z;const v=.45+.25*Math.sin(t*3+i);o[3]=v;o[4]=v;o[5]=v}return}
- if(k===4){const cyc=7.5,tc=t%cyc,F=3.4,fly=tc>F?tc-F:0,RX=1.05,riseAt=a=>a>0?.55*a*a+.15*a:0,rise=riseAt(fly),back=tc<.8?tc/.8:1,m=i%20,fr=(r1[i]*13.37)%1;
+ if(k===4){const tc=t%RC,F=RF,inF=tc>F&&tc<F+RFL,fly=inF?tc-F:0,RX=1.05,rise=riseAt(fly),m=i%20,fr=(r1[i]*13.37)%1;
+  const rv=inF?Math.max(0,1-Math.max(0,rise-11)/3):(tc<F?1:Math.min(1,Math.max(0,(tc-9.6)/1.2)));
   let x=RX,y=.12,z=0,v=0,warm=0;
   if(m<6){const e=Math.floor(r1[i]*20),u=r2[i],X0=-1.95,X1=-.85,Y1=.5,Z=.36;v=.55;
    if(e<4){x=X0+(X1-X0)*u;y=(e&1)?Y1:0;z=(e&2)?Z:-Z}
@@ -479,20 +486,43 @@ const shape=(k,i,t,dt,o)=>{
   else if(m<9){if(r2[i]<.55){x=RX+.2;y=.02+r1[i]*2.3;z=0}else{const an=r1[i]*6.283,rr=.32*Math.sqrt(r3[i]);x=RX+Math.cos(an)*rr;y=.02;z=Math.sin(an)*rr}v=.42}
   else if(m<15){const y0=.12+rise,pt=r3[i];let an=r2[i]*6.283,rr;
    if(pt<.62){rr=.085;y=y0+fr*1.25}else if(pt<.82){const h=fr*.32;rr=.085*(1-h/.32);y=y0+1.25+h}else{const fy=fr*.34;an=Math.floor(r2[i]*4)*Math.PI/2+Math.PI/4;rr=.085+((r1[i]*7.77)%1)*.17*(1-fy/.34);y=y0+fy}
-   x=RX+Math.cos(an)*rr;z=Math.sin(an)*rr;v=.88*back*(rise>9?0:1)}
-  else{if(fly>0&&fly<3.8){const a=(r1[i]*.6+fly)%.6,te=fly-a;
-    if(r3[i]<.22&&fly<1.6){const g=fly;x=RX+(r2[i]-.5)*g*2.6;y=.04+r1[i]*.16*g;z=((r1[i]*5.3)%1-.5)*g*1.5;v=.55*(1-g/1.6)}
-    else if(te>=0){const sp=a*(.4+r2[i]);x=RX+(r3[i]-.5)*sp*.45;y=.12+riseAt(te)-a*1.7-.04;z=((r1[i]*5.3)%1-.5)*sp*.45;v=(1-a/.6)*(fly<3.2?1:(3.8-fly)/.6)}
+   x=RX+Math.cos(an)*rr;z=Math.sin(an)*rr;v=.9*rv}
+  else{if(inF){const a=(r1[i]*1.2+fly)%1.2,te=fly-a,top=rise>11?Math.max(0,1-(rise-11)/3):1;
+    if(r3[i]<.2&&fly<2.2){const g=fly;x=RX+(r2[i]-.5)*g*2.6;y=.04+r1[i]*.16*g;z=((r1[i]*5.3)%1-.5)*g*1.5;v=.55*(1-g/2.2)}
+    else if(te>=0){const sp=a*(.35+r2[i]);x=RX+(r3[i]-.5)*sp*.5;y=.12+riseAt(te)-a*1.5-.04;z=((r1[i]*5.3)%1-.5)*sp*.5;v=(1-a/1.2)*top}
     warm=1}}
   o[0]=x;o[1]=y;o[2]=z;if(warm){o[3]=v;o[4]=v*.64;o[5]=v*.42}else{o[3]=v;o[4]=v*.97;o[5]=v*.94}return}
- {const m=i%20;if(m<9){const gx=Math.floor(r1[i]*6),gy=Math.floor(r2[i]*12),gz=Math.floor(r3[i]*6);o[0]=1.3+(gx/5-.5)*.8;o[1]=.2+gy/11*1.9;o[2]=(gz/5-.5)*.8;const v=.3+.45*Math.max(0,Math.sin(t*2.2+i*1.7));o[3]=v;o[4]=v;o[5]=v}
-  else{const ly=[.45,.8,1.15,1.5,1.85][i%5],lz=i%2?.18:-.18,u=(r1[i]+t*.11)%1;let x=-1.4+2.25*u,y=ly;const bad=m>=18;
-   if(bad&&x>.1){const e=x-.1;x=.1+e*.55;y=ly-e*e*1.7;o[3]=1;o[4]=.3;o[5]=.2}else{const v=.85*Math.min(1,(.85-x)*1.2+.2);o[3]=v;o[4]=v;o[5]=v}
-   o[0]=x;o[1]=y;o[2]=lz+(r2[i]-.5)*.04}}
+ /* IBM Z: claim photos ride through an AI-image scanner; fakes drop out red, genuine ones enter the mainframe */
+ {const q=i%100,GX=-.35;let x=0,y=0,z=0,v=0,red=0;
+  if(q<40){const c=Math.floor(i/100)%4,ph=t*.45+c/4,pass=Math.floor(ph),s=ph-pass,h=((pass*4+c)*2654435761>>>0)%100/100,bad=h<.36;
+   const cx=-2.0+s*3.12;let cy=1.35;
+   if(r3[i]<.3){const per=2*(.74+.5),d=r1[i]*per;let px,py;if(d<.74){px=d-.37;py=-.25}else if(d<.74+.5){px=.37;py=d-.74-.25}else if(d<1.48+.5){px=.37-(d-1.24);py=.25}else{px=-.37;py=.25-(d-1.98)}x=cx+px;y=cy+py}
+   else{const k=((i*7919)%NCAR)*2;x=cx+CAR[k]*.66;y=cy-.02+CAR[k+1]*.36}
+   z=(r2[i]-.5)*.01;v=.82;
+   if(bad&&cx>GX){red=1;const fall=Math.max(0,cx-(GX+.45));y-=fall*fall*4;x-=fall*.35;v*=Math.max(0,Math.min(1,(y+.2)/.6))}
+   else if(!bad&&cx>.95)v*=Math.max(0,(1.12-cx)/.17);
+   if(s<.06)v*=s/.06;if(Math.abs(x-GX)<.035)v=1}
+  else if(q<43){const u=r1[i];if(r3[i]<.35){x=GX;y=.85+u*1.15;z=r2[i]<.5?-.42:.42}else if(r3[i]<.55){x=GX;y=2.0;z=-.42+u*.84}else{x=GX;y=.9+u*1.0;z=(r2[i]-.5)*.8;v=.25+.35*Math.max(0,Math.sin(t*5+u*9))}if(!v)v=.7}
+  else if(q<88){const f=r2[i]<.5?0:1,X0=f?1.82:1.15,X1=X0+.6,Y1=2.1,Z=.4,u=r1[i],sb=r3[i];
+   if(sb<.33){const e=Math.floor(u*12),w=(u*12)%1;if(e<4){x=X0+(X1-X0)*w;y=(e&1)?Y1:0;z=(e&2)?Z:-Z}else if(e<8){x=(e&1)?X1:X0;y=Y1*w;z=(e&2)?Z:-Z}else{x=(e&1)?X1:X0;y=(e&2)?Y1:0;z=-Z+2*Z*w}v=.6}
+   else if(sb<.58){const kq=Math.floor(u*8);x=X0+.06+((u*8)%1)*(X1-X0-.18);y=.28+kq*.22;z=Z;v=.32}
+   else if(sb<.66){const kq=Math.floor(u*8);x=X1-.07+(r1[i]*97%1-.5)*.02;y=.28+kq*.22+.05;z=Z+.005;v=Math.sin(t*(3+kq*.7)+kq*1.3+f*2)>.2?1:.15;red=(kq+f)%5===0&&v>.5?.5:0}
+   else if(sb<.9){x=X0+.1+((u*31)%1)*(X1-X0-.2);z=(((u*57)%1)-.5)*.6;y=((r1[i]*.7+t*.22)%1)*Y1;v=.42}
+   else{x=X0+.035;y=.1+u*1.9;z=Z+.01;v=.95}}
+  else{const lane=i%3,u=(r1[i]+t*.28)%1;x=2.5+u*.9;y=.7+lane*.35;z=(r2[i]-.5)*.05;v=.6*(1-u)}
+  o[0]=x;o[1]=y;o[2]=z;if(red){o[3]=v;o[4]=v*.28;o[5]=v*.2}else{o[3]=v;o[4]=v*.98;o[5]=v*.96}}
 };
 
+
+/* starfield for the launch chapter */
+const NS=1600,sp=new Float32Array(NS*3),sc=new Float32Array(NS*3),sb=new Float32Array(NS),sgeo=new T.BufferGeometry();
+for(let i=0;i<NS;i++){sp[i*3]=(rnd()-.5)*26;sp[i*3+1]=1+Math.pow(rnd(),.8)*24;sp[i*3+2]=-4-rnd()*10;sb[i]=.4+Math.pow(rnd(),2.5)*.6}
+sgeo.setAttribute('position',new T.BufferAttribute(sp,3));sgeo.setAttribute('color',new T.BufferAttribute(sc,3));
+const starMat=new T.PointsMaterial({size:.16,map:spr,vertexColors:true,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,sizeAttenuation:true});
+const stars=new T.Points(starMat===null?null:sgeo,starMat);stars.frustumCulled=false;scene.add(stars);
+let camH=0;
 /* camera keyframes per chapter: look point and offset (pivot space) */
-const KF=[{l:[0,.8,0],o:[0,3.6,7.1],yaw:-.5,pit:.12},{l:[1.2,.9,0],o:[-.2,1.6,6.2],yaw:-.15,pit:.04},{l:[1.55,.95,0],o:[.25,1.25,6.1],yaw:-.04,pit:.02},{l:[0,.9,0],o:[0,1.9,7],yaw:0,pit:0},{l:[-.35,1.05,0],o:[.2,1.3,7.6],yaw:.3,pit:.04},{l:[.75,1.1,0],o:[-1.5,1.6,7.4],yaw:-.15,pit:0}];
+const KF=[{l:[0,.8,0],o:[0,3.6,7.1],yaw:-.5,pit:.12},{l:[1.2,.9,0],o:[-.2,1.6,6.2],yaw:-.15,pit:.04},{l:[1.55,.95,0],o:[.25,1.25,6.1],yaw:-.04,pit:.02},{l:[0,.9,0],o:[0,1.9,7],yaw:0,pit:0},{l:[-.35,1.05,0],o:[.2,1.3,7.6],yaw:.3,pit:.04},{l:[1.0,1.15,0],o:[-1.0,1.4,9.2],yaw:-.12,pit:0}];
 const lerp=(a,b,f)=>a+(b-a)*f,va=new T.Vector3(),vb=new T.Vector3();
 const tmpA=new Float32Array(6),tmpB=new Float32Array(6);
 let growT=RM?1:0,lastCnt=-1;
@@ -514,6 +544,8 @@ const loop=()=>{requestAnimationFrame(loop);const dt0=Math.min(clock.getDelta(),
  /* camera */
  const ka=KF[a],kb=KF[a+1],L=[0,1,2].map(j=>lerp(ka.l[j],kb.l[j],f)),O=[0,1,2].map(j=>lerp(ka.o[j],kb.o[j],f)),zk=aspect<.7?1.5:aspect<.9?1.35:aspect<1.25?1.15:1;
  if(!drag){vy*=.93;uy+=vy;uy*=.985}
+ const w4=a===4?1-f:a===3?f:0,tgt=Math.min(rocketRise(tt)*.85,12);camH+=(tgt-camH)*Math.min(1,dt0*(tgt>camH?2.2:.9));L[1]+=camH*w4;
+ starMat.opacity=w4*(.35+.65*Math.min(1,camH/4));if(starMat.opacity>.01){for(let i=0;i<NS;i++){const b=sb[i]*(.75+.25*Math.sin(tt*2+i));sc[i*3]=b;sc[i*3+1]=b;sc[i*3+2]=b*1.05}sgeo.attributes.color.needsUpdate=true}
  pivot.rotation.set(lerp(ka.pit,kb.pit,f),lerp(ka.yaw,kb.yaw,f)+uy+(p<1?(1-p)*Math.sin(tt*.25)*.25:0),0);
  va.set(L[0],L[1],L[2]);anchor.localToWorld(va);cam.position.set(va.x+O[0]*zk*anchor.scale.x,va.y+O[1]*zk*anchor.scale.x,va.z+O[2]*zk*anchor.scale.x);cam.lookAt(va);
  /* magnet + sensor travel: centre stage, then become CAN node 0, then leave */
@@ -532,7 +564,6 @@ const loop=()=>{requestAnimationFrame(loop);const dt0=Math.min(clock.getDelta(),
   ag.attributes.position.needsUpdate=true;ag.attributes.color.needsUpdate=true;
   const [wx,wz]=fieldAt(0,0);phiM=Math.atan2(-wz,wx);ar.rotation.y=phiM;
   const deg=((phiM*180/Math.PI)%360+360)%360;angEl.textContent=deg.toFixed(1)+'°';needle.setAttribute('transform',`rotate(${deg.toFixed(1)} 32 32)`)}
- frameMat.opacity=.55*sm((p-4.1)*1.6);
  if(p>1.3&&p<2.7){const cnt=Math.floor((((phiM*180/Math.PI)%360+360)%360)/360*4096)&4095;if(cnt!==lastCnt){lastCnt=cnt;for(let b=0;b<12;b++){const on=(cnt>>(11-b))&1;bitEls[b].className=on?'on':'';bitEls[b].textContent=on}cntEl.textContent=cnt}
   const A=Math.sin(QN*phiM)>0?1:0,Bq=Math.cos(QN*phiM)>0?1:0;bAEl.textContent=A;bBEl.textContent=Bq}
  /* morph the particle cloud between chapter a and a+1 */
