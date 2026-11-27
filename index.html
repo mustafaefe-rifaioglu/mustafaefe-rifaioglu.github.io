@@ -64,7 +64,9 @@ h3{font-size:19px;line-height:1.3;letter-spacing:-.015em}
 .readout svg{width:50px;height:50px;flex:none}
 .readout .v{font:500 26px "Geist Mono",monospace;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .readout small{display:block;color:var(--mut);font-size:12px;margin-top:6px}
-.switch{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;opacity:0;background:radial-gradient(50% 50% at 50% 50%,rgba(18,18,18,.94),rgba(18,18,18,.7));z-index:3}
+.switch{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;text-align:center;pointer-events:none;opacity:0;background:radial-gradient(45% 35% at 50% 50%,rgba(18,18,18,.72),rgba(18,18,18,0));z-index:3}
+.switch b span{display:inline-block;will-change:transform,opacity,filter}
+.switch i{display:block;width:min(320px,60vw);height:1px;margin-top:22px;background:linear-gradient(90deg,transparent,#ededed,transparent);transform:scaleX(0)}
 .switch small{color:var(--mut);font-size:14px}
 .switch b{display:block;font-weight:600;font-size:clamp(40px,7vw,96px);letter-spacing:-.045em;line-height:1;margin-top:10px}
 .cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--dim);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
@@ -207,7 +209,7 @@ footer{padding:26px max(5vw,20px);color:var(--dim);font-size:13px;display:flex;f
       <ul class="facts"><li>In-Person Hub Winner, Manchester</li><li>2nd, AI Innovation Excellence Award</li></ul>
     </div>
 
-    <div class="switch" id="switch" aria-hidden="true"><small id="swk">Next project</small><b id="swn"></b></div>
+    <div class="switch" id="switch" aria-hidden="true"><small id="swk">Next project</small><b id="swn"></b><i id="swline"></i></div>
     <div class="cue" id="cue">Scroll</div>
   </div>
 </section>
@@ -336,12 +338,14 @@ const needle=$('#needle'),angEl=$('#ang'),readout=$('#readout'),cue=$('#cue');
 
 /* ---------- scroll story ---------- */
 const story=$('#story'),chaps=[...document.querySelectorAll('.chap')],pbtn=[...document.querySelectorAll('#pbar button')],sw=$('#switch'),swn=$('#swn'),NCH=chaps.length;
-let prog=0;const BND=[[.5,'CAN encoder'],[2.5,'FIRST Robotics Competition'],[3.5,'Project Sunride'],[4.5,'IBM Z Datathon']];
+let prog=0,swName='',swl=[];const swk=$('#swk'),swLine=$('#swline');const BND=[[.5,'CAN encoder'],[2.5,'FIRST Robotics Competition'],[3.5,'Project Sunride'],[4.5,'IBM Z Datathon']];
 const sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
 const readProg=()=>{const r=story.getBoundingClientRect(),tot=Math.max(1,story.offsetHeight-innerHeight);prog=Math.min(1,Math.max(0,-r.top/tot))*(NCH-1)};
-const paint=()=>{chaps.forEach((c,i)=>{const d=prog-i,o=Math.max(0,1-Math.abs(d)*2.6);c.style.opacity=o.toFixed(3);c.style.transform=`translateY(${(-d*46).toFixed(1)}px)`;c.style.visibility=o<.01?'hidden':'visible';c.style.pointerEvents=o>.5?'auto':'none'});
+const paint=()=>{chaps.forEach((c,i)=>{const d=prog-i,o=Math.max(0,1-Math.abs(d)*2.6);c.style.opacity=o.toFixed(3);c.style.transform=`translateY(${(-d*46).toFixed(1)}px)`;c.style.filter=o>.98?'none':`blur(${Math.min(12,Math.abs(d)*16).toFixed(1)}px)`;c.style.visibility=o<.01?'hidden':'visible';c.style.pointerEvents=o>.5?'auto':'none'});
  pbtn.forEach(b=>{const a=+b.dataset.a,bb=+b.dataset.b,f=Math.min(1,Math.max(0,(prog-a+.5)/(bb-a+1)));b.querySelector('i').style.setProperty('--f',f.toFixed(3));b.setAttribute('aria-current',prog>=a-.5&&prog<bb+.5?'step':'false')});
- let so=0,nm='';BND.forEach(([b,n])=>{const o=Math.max(0,1-Math.abs(prog-b)*5.5);if(o>so){so=o;nm=n}});sw.style.opacity=so.toFixed(3);if(nm&&swn.textContent!==nm)swn.textContent=nm;
+ let so=0,nm='';BND.forEach(([b,n])=>{const o=Math.max(0,1-Math.abs(prog-b)*5.5);if(o>so){so=o;nm=n}});sw.style.opacity=Math.min(1,so*2.2).toFixed(3);if(nm&&nm!==swName){swName=nm;swn.innerHTML=[...nm].map(ch=>`<span>${ch===' '?'&nbsp;':esc(ch)}</span>`).join('');swl=[...swn.children]}
+ const nl=swl.length;swl.forEach((el,k)=>{const lo=Math.min(1,Math.max(0,so*1.8-(k/nl)*.8));el.style.opacity=lo.toFixed(3);el.style.transform=`translateY(${((1-lo)*26).toFixed(1)}px)`;el.style.filter=lo>.98?'none':`blur(${((1-lo)*10).toFixed(1)}px)`});
+ swk.style.opacity=so.toFixed(3);swk.style.letterSpacing=`${(.02+(1-so)*.3).toFixed(3)}em`;swLine.style.transform=`scaleX(${so.toFixed(3)})`;
  readout.style.opacity=(1-sm((prog-2.2)*1.6)).toFixed(3);cue.style.opacity=(1-sm(prog*3)).toFixed(3)};
 const onScroll=()=>{readProg();paint()};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
@@ -455,7 +459,7 @@ const CAR=(()=>{const c=document.createElement('canvas');c.width=200;c.height=10
  const d=g.getImageData(0,0,200,100).data,P=[];for(let y=0;y<100;y++)for(let x=0;x<200;x++)if(d[(y*200+x)*4+3]>140)P.push(x/200-.5,.5-y/100);return Float32Array.from(P)})(),NCAR=CAR.length/2;
 const RC=11,RF=3.4,RFL=5.6,riseAt=a=>a>0?.42*a*a+.25*a:0;
 const rocketRise=t=>{const tc=t%RC;return tc>RF&&tc<RF+RFL?riseAt(tc-RF):0};
-const QN=6,NODES=[-2.2,-.75,.7,2.15],ca=Math.cos(.45),sa=Math.sin(.45);
+const PRJ=[0,1,1,2,3,4],QN=6,NODES=[-2.2,-.75,.7,2.15],ca=Math.cos(.45),sa=Math.sin(.45);
 const shape=(k,i,t,dt,o)=>{
  if(k===0){const l=lines[i%nL];let j=fi[i];const d=fd[i];while(j<l.n-2&&l.cl[j+1]<d)j++;fi[i]=j;const f=Math.min(1,(d-l.cl[j])/Math.max(1e-6,l.cl[j+1]-l.cl[j])),s=l.S[j];
   const x=l.P[j*3]+(l.P[j*3+3]-l.P[j*3])*f,y=l.P[j*3+1]+(l.P[j*3+4]-l.P[j*3+1])*f,z=l.P[j*3+2]+(l.P[j*3+5]-l.P[j*3+2])*f;
@@ -546,8 +550,10 @@ const loop=()=>{requestAnimationFrame(loop);const dt0=Math.min(clock.getDelta(),
  if(!drag){vy*=.93;uy+=vy;uy*=.985}
  const w4=a===4?1-f:a===3?f:0,tgt=Math.min(rocketRise(tt)*.85,12);camH+=(tgt-camH)*Math.min(1,dt0*(tgt>camH?2.2:.9));L[1]+=camH*w4;
  starMat.opacity=w4*(.35+.65*Math.min(1,camH/4));if(starMat.opacity>.01){for(let i=0;i<NS;i++){const b=sb[i]*(.75+.25*Math.sin(tt*2+i));sc[i*3]=b;sc[i*3+1]=b;sc[i*3+2]=b*1.05}sgeo.attributes.color.needsUpdate=true}
- pivot.rotation.set(lerp(ka.pit,kb.pit,f),lerp(ka.yaw,kb.yaw,f)+uy+(p<1?(1-p)*Math.sin(tt*.25)*.25:0),0);
- va.set(L[0],L[1],L[2]);anchor.localToWorld(va);cam.position.set(va.x+O[0]*zk*anchor.scale.x,va.y+O[1]*zk*anchor.scale.x,va.z+O[2]*zk*anchor.scale.x);cam.lookAt(va);
+ const E=Math.sin(Math.PI*f),big=PRJ[a]!==PRJ[a+1],dir=a%2?1:-1,EA=E*(big?1:.6);
+ pivot.rotation.set(lerp(ka.pit,kb.pit,f)+.08*EA,lerp(ka.yaw,kb.yaw,f)+uy+(p<1?(1-p)*Math.sin(tt*.25)*.25:0)+dir*.5*EA,0);
+ ptsMat.size=.075*(1+.6*EA);
+ const zz=zk*(1+.24*EA);va.set(L[0],L[1],L[2]);anchor.localToWorld(va);cam.position.set(va.x+O[0]*zz*anchor.scale.x,va.y+O[1]*zz*anchor.scale.x,va.z+O[2]*zz*anchor.scale.x);cam.up.set(dir*.09*EA,1,0).normalize();cam.lookAt(va);
  /* magnet + sensor travel: centre stage, then become CAN node 0, then leave */
  const m1=sm(p-2),m2=sm((p-3)*1.4);msc=lerp(1,.45,m1)*(1-m2);
  sens.position.set(lerp(0,-2.2,m1),lerp(0,.62,m1),0);sens.scale.setScalar(Math.max(.001,msc));sens.visible=msc>.002;
@@ -568,7 +574,15 @@ const loop=()=>{requestAnimationFrame(loop);const dt0=Math.min(clock.getDelta(),
   const A=Math.sin(QN*phiM)>0?1:0,Bq=Math.cos(QN*phiM)>0?1:0;bAEl.textContent=A;bBEl.textContent=Bq}
  /* morph the particle cloud between chapter a and a+1 */
  const g0=Math.min(1,growT*1.4);
- for(let i=0;i<N;i++){shape(a,i,tt,dt,tmpA);if(f>0){shape(a+1,i,tt,dt,tmpB);const w=sm(f*1.15-((i%97)/97)*.15);for(let j=0;j<6;j++)tmpA[j]=lerp(tmpA[j],tmpB[j],w)}
+ const amp=big?1.25:.75,qn=tt*.35;
+ for(let i=0;i<N;i++){shape(a,i,tt,dt,tmpA);
+  if(f>0){shape(a+1,i,tt,dt,tmpB);
+   const dl=Math.min(1,Math.max(0,(tmpA[0]+2.6)/5.2))*.7+r3[i]*.3,w=sm((f-dl*.45)/.55),bl=Math.sin(Math.PI*w);
+   let x=lerp(tmpA[0],tmpB[0],w),y=lerp(tmpA[1],tmpB[1],w),z=lerp(tmpA[2],tmpB[2],w);
+   if(bl>.001){const nx=Math.sin(y*1.3+qn)+Math.sin(z*1.7-qn*.7),ny=Math.sin(z*1.1+qn*.8)+Math.sin(x*1.5+qn*.5),nz=Math.sin(x*1.2-qn*.6)+Math.sin(y*1.9+qn*.9),k=bl*amp*(.55+.45*r2[i]);
+    x+=nx*k*.45;y+=ny*k*.35+bl*amp*.3;z+=nz*k*.45;
+    const th=dir*bl*amp*(.9+.8*r1[i]),cx=x-.4,cs=Math.cos(th),sn=Math.sin(th);x=.4+cx*cs-z*sn;z=cx*sn+z*cs}
+   const e=1+1.3*bl;tmpA[3]=lerp(tmpA[3],tmpB[3],w)*e+.16*bl;tmpA[4]=lerp(tmpA[4],tmpB[4],w)*e+.07*bl;tmpA[5]=lerp(tmpA[5],tmpB[5],w)*e;tmpA[0]=x;tmpA[1]=y;tmpA[2]=z}
   pos[i*3]=tmpA[0];pos[i*3+1]=tmpA[1];pos[i*3+2]=tmpA[2];const gl=a===0?g0:1;col[i*3]=tmpA[3]*gl;col[i*3+1]=tmpA[4]*gl;col[i*3+2]=tmpA[5]*gl}
  pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true;
  r.render(scene,cam)};
