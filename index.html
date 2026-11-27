@@ -2,6 +2,12 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
+<script async src="https://www.googletagmanager.com/gtm.js?id=GTM-TLJ93Z3X"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Efe Rifaioğlu · Engineer</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64' role='img' aria-label='Efe Rifaio%C4%9Flu logo'><rect width='64' height='64' rx='14' fill='%23121212'/><g transform='translate%280 0%29 scale%281.0%29'><rect x='13.0' y='13.0' width='38' height='38' rx='6' fill='none' stroke='%23EDEDED' stroke-width='6'/><rect x='3' y='19.0' width='7' height='6' fill='%23FF4B33'/><rect x='22' y='19.0' width='39' height='6' fill='%23EDEDED'/><rect x='22' y='29.0' width='20' height='6' fill='%23EDEDED'/><rect x='50' y='29.0' width='11' height='6' fill='%23EDEDED'/><rect x='22' y='39.0' width='39' height='6' fill='%23EDEDED'/><rect x='22' y='19.0' width='6' height='26' fill='%23EDEDED'/></g></svg>">
@@ -46,7 +52,7 @@ h3{font-size:19px;line-height:1.3;letter-spacing:-.015em}
 @media(max-width:760px){.gh span{display:none}}
 
 /* story */
-#story{position:relative;height:1150vh;border-bottom:1px solid var(--line)}
+#story{position:relative;height:1350vh;border-bottom:1px solid var(--line)}
 .sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(60% 70% at 68% 48%,#1b1b1b 0%,var(--bg) 70%)}
 .stage{position:absolute;inset:0;touch-action:pan-y;cursor:grab}
 .stage.pick{cursor:pointer}
@@ -64,6 +70,9 @@ h3{font-size:19px;line-height:1.3;letter-spacing:-.015em}
 .chap p.body{color:var(--mut);font-size:17px;margin:18px 0 0}
 .chap .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:22px 0 0;padding:0;list-style:none;color:var(--ink);font-size:14px}
 .chap .facts li::before{content:"— ";color:var(--dim)}
+.olabels{position:absolute;inset:0;pointer-events:none;z-index:2}
+.olabels a{position:absolute;left:0;top:0;pointer-events:auto;white-space:nowrap;font-size:13px;color:var(--mut);text-decoration:none;padding:8px 12px;border:1px solid var(--line2);border-radius:999px;background:rgba(18,18,18,.6);backdrop-filter:blur(6px);transition:color .2s,border-color .2s}
+.olabels a:hover{color:var(--ink);border-color:#555}
 .cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
 .readout{position:absolute;bottom:32px;right:max(5vw,20px);display:flex;gap:14px;align-items:center;padding:12px 16px;border:1px solid var(--line2);border-radius:12px;background:rgba(18,18,18,.7);backdrop-filter:blur(8px)}
 .readout svg{width:50px;height:50px;flex:none}
@@ -146,6 +155,7 @@ footer{padding:26px max(5vw,20px);color:var(--dim);font-size:13px;display:flex;f
  .chap p.body{font-size:15px}
  .readout{bottom:auto;top:120px;right:14px;padding:8px 12px}.readout svg{width:38px;height:38px}.readout .v{font-size:19px}
  .cue{display:none}
+ .olabels a{font-size:11px;padding:6px 9px}
  .grid{grid-template-columns:1fr}.card.feat{grid-column:auto}.role{grid-template-columns:1fr}
 }
 @media(max-width:600px){.stats{grid-template-columns:1fr}}
@@ -167,11 +177,11 @@ footer{padding:26px max(5vw,20px);color:var(--dim);font-size:13px;display:flex;f
     <div class="shade"></div>
     <div class="tip" id="tip" hidden><b></b><span></span></div>
     <nav class="pbar" id="pbar" aria-label="Projects in this story">
-      <button type="button" data-a="0" data-b="0">Intro<i></i></button>
-      <button type="button" data-a="1" data-b="2" style="flex:2">CAN encoder<i></i></button>
-      <button type="button" data-a="3" data-b="3">FRC<i></i></button>
-      <button type="button" data-a="4" data-b="4">Sunride<i></i></button>
-      <button type="button" data-a="5" data-b="5">IBM Z<i></i></button>
+      <button type="button" data-a="0" data-b="0">All projects<i></i></button>
+      <button type="button" data-a="1" data-b="3" style="flex:3">CAN encoder<i></i></button>
+      <button type="button" data-a="4" data-b="4">FRC<i></i></button>
+      <button type="button" data-a="5" data-b="5">Sunride<i></i></button>
+      <button type="button" data-a="6" data-b="6">IBM Z<i></i></button>
     </nav>
     <div class="readout" id="readout">
       <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2"/><g id="ticks"></g><g id="needle"><line x1="32" y1="32" x2="32" y2="9" stroke="#ff4b33" stroke-width="2.6" stroke-linecap="round"/></g><circle cx="32" cy="32" r="3.5" fill="#ededed"/></svg>
@@ -181,8 +191,14 @@ footer{padding:26px max(5vw,20px);color:var(--dim);font-size:13px;display:flex;f
     <div class="chap c0">
       <p class="tag">Mechatronic and Robotic Engineering · University of Sheffield</p>
       <h1>Mustafa Efe Rifaioğlu</h1>
-      <p class="body">I design circuit boards, robots and the systems that tie them together. Scroll through four projects, following one signal from a magnet's field to a mainframe.</p>
+      <p class="body">I design circuit boards, robots and the systems that tie them together. These are four of my projects, each drawn in particles. Scroll to step inside them one by one, starting with the CAN encoder.</p>
       <div class="cta"><a class="btn pri" href="#projects">See projects</a><a class="btn ghost" href="https://www.linkedin.com/in/mustafa-efe-rifaio%C4%9Flu/" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="https://github.com/mustafaefe-rifaioglu" target="_blank" rel="noopener">GitHub</a><a class="btn ghost" href="#contact">Contact</a></div>
+    </div>
+    <div class="chap">
+      <p class="tag">Project 1 · <b>CAN encoder</b> · the magnet</p>
+      <h2>It starts with a magnet</h2>
+      <p class="body">A diametric magnet sits on the end of the shaft, magnetised across its diameter, so its field turns with the shaft. Every field line here is calculated live from a model of that magnet. Drag to turn the scene and hover the parts.</p>
+      <ul class="facts"><li>Diametric magnet</li><li>Field computed live</li></ul>
     </div>
     <div class="chap">
       <p class="tag">Project 1 · <b>CAN encoder</b> · in development</p>
@@ -215,6 +231,9 @@ footer{padding:26px max(5vw,20px);color:var(--dim);font-size:13px;display:flex;f
       <ul class="facts"><li>In-Person Hub Winner, Manchester</li><li>2nd, AI Innovation Excellence Award</li></ul>
     </div>
 
+    <nav class="olabels" id="olabels" aria-label="Jump to a project">
+      <a href="#story" data-c="1">CAN encoder</a><a href="#story" data-c="4">FRC robot CAN bus</a><a href="#story" data-c="5">Sunride launch</a><a href="#story" data-c="6">IBM Z Datathon</a>
+    </nav>
     <div class="switch" id="switch" aria-hidden="true"><small id="swk">Next project</small><b id="swn"></b><i id="swline"></i></div>
     <div class="cue" id="cue">Scroll</div>
   </div>
@@ -345,7 +364,7 @@ const needle=$('#needle'),angEl=$('#ang'),readout=$('#readout'),cue=$('#cue');
 
 /* ---------- scroll story ---------- */
 const story=$('#story'),chaps=[...document.querySelectorAll('.chap')],pbtn=[...document.querySelectorAll('#pbar button')],sw=$('#switch'),swn=$('#swn'),NCH=chaps.length;
-let prog=0,swName='',swl=[];const swk=$('#swk'),swLine=$('#swline');const BND=[[.5,'CAN encoder'],[2.5,'FIRST Robotics Competition'],[3.5,'Project Sunride'],[4.5,'IBM Z Datathon']];
+let prog=0,swName='',swl=[];const swk=$('#swk'),swLine=$('#swline');const BND=[[.5,'CAN encoder'],[3.5,'FIRST Robotics Competition'],[4.5,'Project Sunride'],[5.5,'IBM Z Datathon']];
 const sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
 let tProg=0;const readProg=()=>{const r=story.getBoundingClientRect(),tot=Math.max(1,story.offsetHeight-innerHeight);tProg=Math.min(1,Math.max(0,-r.top/tot))*(NCH-1)};
 const paint=()=>{chaps.forEach((c,i)=>{const d=prog-i,o=Math.max(0,1-Math.abs(d)*2.6);c.style.opacity=o.toFixed(3);c.style.transform=`translateY(${(-d*46).toFixed(1)}px)`;c.style.filter=o>.98?'none':`blur(${Math.min(12,Math.abs(d)*16).toFixed(1)}px)`;c.style.visibility=o<.01?'hidden':'visible';c.style.pointerEvents=o>.5?'auto':'none'});
@@ -353,10 +372,11 @@ const paint=()=>{chaps.forEach((c,i)=>{const d=prog-i,o=Math.max(0,1-Math.abs(d)
  let so=0,nm='';BND.forEach(([b,n])=>{const o=Math.max(0,1-Math.abs(prog-b)*5.5);if(o>so){so=o;nm=n}});sw.style.opacity=Math.min(1,so*2.2).toFixed(3);if(nm&&nm!==swName){swName=nm;swn.innerHTML=[...nm].map(ch=>`<span>${ch===' '?'&nbsp;':esc(ch)}</span>`).join('');swl=[...swn.children]}
  const nl=swl.length;swl.forEach((el,k)=>{const lo=Math.min(1,Math.max(0,so*1.8-(k/nl)*.8));el.style.opacity=lo.toFixed(3);el.style.transform=`translateY(${((1-lo)*26).toFixed(1)}px)`;el.style.filter=lo>.98?'none':`blur(${((1-lo)*10).toFixed(1)}px)`});
  swk.style.opacity=so.toFixed(3);swk.style.letterSpacing=`${(.02+(1-so)*.3).toFixed(3)}em`;swLine.style.transform=`scaleX(${so.toFixed(3)})`;
- readout.style.opacity=(1-sm((prog-2.2)*1.6)).toFixed(3);cue.style.opacity=(1-sm(prog*3)).toFixed(3)};
+ readout.style.opacity=(sm(prog*2)*(1-sm((prog-3.2)*1.6))).toFixed(3);cue.style.opacity=(1-sm(prog*3)).toFixed(3)};
 const onScroll=()=>readProg();
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);readProg();prog=tProg;paint();
 let uiT=performance.now();const uiLoop=now=>{const dt=Math.min(.05,(now-uiT)/1000);uiT=now;const d=tProg-prog;if(Math.abs(d)>.0004){prog+=d*(RM?1:Math.min(1,dt*4.5));paint()}requestAnimationFrame(uiLoop)};requestAnimationFrame(uiLoop);
+document.querySelectorAll('#olabels a').forEach(b=>b.addEventListener('click',e=>{e.preventDefault();const i=+b.dataset.c,tot=story.offsetHeight-innerHeight;scrollTo({top:story.offsetTop+tot*i/(NCH-1)+2,behavior:RM?'auto':'smooth'})}));
 pbtn.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.a,tot=story.offsetHeight-innerHeight;scrollTo({top:story.offsetTop+tot*i/(NCH-1)+2,behavior:RM?'auto':'smooth'})}));
 
 /* ---------- 3D ---------- */
@@ -469,8 +489,8 @@ const RF=5,RFL=5.6,RC=RF+RFL+2,riseAt=a=>a>0?.42*a*a+.25*a:0;
 const rocketRise=t=>{const tc=t%RC;return tc>RF&&tc<RF+RFL?riseAt(tc-RF):0};
 const tmpG=new Float32Array(3),GT=Math.sin(.4),GC=Math.cos(.4);
 const galaxy=(i,t,o)=>{const rr=.25+1.85*Math.sqrt(r1[i]),arm=i%3,an=arm*2.0944+Math.log(rr+.2)*2.4+t*.35+(r2[i]-.5)*.55/(.6+rr),x=Math.cos(an)*rr,zz=Math.sin(an)*rr,y=(r3[i]-.5)*.18*(2.2-rr);o[0]=.4+x;o[1]=1.15+y*GC-zz*GT;o[2]=y*GT+zz*GC};
-const PRJ=[0,1,1,2,3,4],QN=6,NODES=[-2.2,-.75,.7,2.15],ca=Math.cos(.45),sa=Math.sin(.45);
-const shape=(k,i,t,dt,o)=>{
+const PRJ=[1,1,1,1,2,3,4],QN=6,NODES=[-2.2,-.75,.7,2.15],ca=Math.cos(.45),sa=Math.sin(.45);
+const shapeB=(k,i,t,dt,o)=>{
  if(k===0){const l=lines[i%nL];let j=fi[i];const d=fd[i];while(j<l.n-2&&l.cl[j+1]<d)j++;fi[i]=j;const f=Math.min(1,(d-l.cl[j])/Math.max(1e-6,l.cl[j+1]-l.cl[j])),s=l.S[j];
   const x=l.P[j*3]+(l.P[j*3+3]-l.P[j*3])*f,y=l.P[j*3+1]+(l.P[j*3+4]-l.P[j*3+1])*f,z=l.P[j*3+2]+(l.P[j*3+5]-l.P[j*3+2])*f;
   o[0]=mgP.x+msc*(mcs*x+msn*z);o[1]=mgP.y+msc*y;o[2]=mgP.z+msc*(-msn*x+mcs*z);glow(.25+.75*s,o,3);
@@ -535,8 +555,16 @@ sgeo.setAttribute('position',new T.BufferAttribute(sp,3));sgeo.setAttribute('col
 const starMat=new T.PointsMaterial({size:.16,map:spr,vertexColors:true,transparent:true,opacity:0,blending:T.AdditiveBlending,depthWrite:false,sizeAttenuation:true});
 const stars=new T.Points(starMat===null?null:sgeo,starMat);stars.frustumCulled=false;scene.add(stars);
 let camH=0,LT=0;
+
+/* overview: every project at once, as small particle scenes in a row */
+const OV=[[-1.2,1.5],[1.2,1.9],[-1.2,.32],[1.25,.6]],OV_S=.38,OV_REF=[null,[0,.9,0],[-.4,.65,0],[.2,1.1,0]],OV_K=[1,4,5,6];
+const shape=(k,i,t,dt,o)=>{
+ if(k>0){shapeB(k-1,i,t,dt,o);return}
+ const q=i%4;if(q===0){shapeB(0,i,t,dt,o);return}
+ shapeB(OV_K[q]-1,i,t,dt,o);const r=OV_REF[q],c=OV[q];o[0]=c[0]+(o[0]-r[0])*OV_S;o[1]=c[1]+(o[1]-r[1])*OV_S;o[2]=(o[2]-r[2])*OV_S};
+const OV_LY=[-.55,-.45,-.3,-.62],olabs=$('#olabels'),olab=[...document.querySelectorAll('#olabels a')],ov3=new T.Vector3();
 /* camera keyframes per chapter: look point and offset (pivot space) */
-const KF=[{l:[0,.8,0],o:[0,3.6,7.1],yaw:-.5,pit:.12},{l:[1.2,.9,0],o:[-.2,1.6,6.2],yaw:-.15,pit:.04},{l:[1.55,.95,0],o:[.25,1.25,6.1],yaw:-.04,pit:.02},{l:[0,.9,0],o:[0,1.9,7],yaw:0,pit:0},{l:[-.35,1.05,0],o:[.2,1.3,7.6],yaw:.3,pit:.04},{l:[1.0,1.15,0],o:[-1.0,1.4,9.2],yaw:-.12,pit:0}];
+const KF=[{l:[0,1.05,0],o:[0,1.2,9.4],yaw:0,pit:.05},{l:[0,.8,0],o:[0,3.6,7.1],yaw:-.5,pit:.12},{l:[1.2,.9,0],o:[-.2,1.6,6.2],yaw:-.15,pit:.04},{l:[1.55,.95,0],o:[.25,1.25,6.1],yaw:-.04,pit:.02},{l:[0,.9,0],o:[0,1.9,7],yaw:0,pit:0},{l:[-.35,1.05,0],o:[.2,1.3,7.6],yaw:.3,pit:.04},{l:[1.0,1.15,0],o:[-1.0,1.4,9.2],yaw:-.12,pit:0}];
 const lerp=(a,b,f)=>a+(b-a)*f,va=new T.Vector3(),vb=new T.Vector3();
 const tmpA=new Float32Array(6),tmpB=new Float32Array(6);
 let growT=RM?1:0,lastCnt=-1;
@@ -545,7 +573,7 @@ const fieldAt=(px,pz)=>{const m=Hf(mcs*px-msn*pz,PY-MY,msn*px+mcs*pz,hb);return 
 
 /* hover info */
 const tip=$('#tip'),ray=new T.Raycaster(),ndc=new T.Vector2();
-function hover(e){if(!e||prog>1.4){tip.hidden=true;el.classList.remove('pick');return}const rc=el.getBoundingClientRect();ndc.set((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1);ray.setFromCamera(ndc,cam);
+function hover(e){if(!e||prog>2.4){tip.hidden=true;el.classList.remove('pick');return}const rc=el.getBoundingClientRect();ndc.set((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1);ray.setFromCamera(ndc,cam);
  const hit=ray.intersectObjects(pick,true)[0];let o=hit&&hit.object;while(o&&!o.userData.info)o=o.parent;
  if(!o){tip.hidden=true;el.classList.remove('pick');return}
  tip.querySelector('b').textContent=o.userData.info[0];tip.querySelector('span').textContent=o.userData.info[1];tip.hidden=false;el.classList.add('pick');
@@ -558,29 +586,29 @@ const loop=()=>{requestAnimationFrame(loop);const dt0=Math.min(clock.getDelta(),
  /* camera */
  const ka=KF[a],kb=KF[a+1],L=[0,1,2].map(j=>lerp(ka.l[j],kb.l[j],f)),O=[0,1,2].map(j=>lerp(ka.o[j],kb.o[j],f)),zk=aspect<.7?1.5:aspect<.9?1.35:aspect<1.25?1.15:1;
  if(!drag){vy*=.93;uy+=vy;uy*=.985}
- const w4=a===4?1-f:a===3?f:0,tgt=Math.min(rocketRise(LT)*.85,12);if(w4>.7)LT+=dt;else if(w4<.3)LT=0;camH+=(tgt-camH)*Math.min(1,dt0*(tgt>camH?2.2:.9));L[1]+=camH*w4;
+ const w4=a===5?1-f:a===4?f:0,tgt=Math.min(rocketRise(LT)*.85,12);if(w4>.7)LT+=dt;else if(w4<.3)LT=0;camH+=(tgt-camH)*Math.min(1,dt0*(tgt>camH?2.2:.9));L[1]+=camH*w4;
  starMat.opacity=w4*(.35+.65*Math.min(1,camH/4));if(starMat.opacity>.01){for(let i=0;i<NS;i++){const b=sb[i]*(.75+.25*Math.sin(tt*2+i));sc[i*3]=b;sc[i*3+1]=b;sc[i*3+2]=b*1.05}sgeo.attributes.color.needsUpdate=true}
  const E=Math.sin(Math.PI*f),big=PRJ[a]!==PRJ[a+1],dir=a%2?1:-1,EA=E*(big?1:.6);
- pivot.rotation.set(lerp(ka.pit,kb.pit,f)+.08*EA,lerp(ka.yaw,kb.yaw,f)+uy+(p<1?(1-p)*Math.sin(tt*.25)*.25:0)+dir*.5*EA,0);
+ pivot.rotation.set(lerp(ka.pit,kb.pit,f)+.08*EA,lerp(ka.yaw,kb.yaw,f)+uy+(p>.5&&p<2?Math.sin(tt*.25)*.25*sm((p-.5)*2)*(1-sm(p-1)):0)+dir*.5*EA,0);
  ptsMat.size=.075*(1+.6*EA);
  const zz=zk*(1+.24*EA);va.set(L[0],L[1],L[2]);anchor.localToWorld(va);cam.position.set(va.x+O[0]*zz*anchor.scale.x,va.y+O[1]*zz*anchor.scale.x,va.z+O[2]*zz*anchor.scale.x);cam.up.set(dir*.09*EA,1,0).normalize();cam.lookAt(va);
  /* magnet + sensor travel: centre stage, then become CAN node 0, then leave */
- const m1=sm(p-2),m2=sm((p-3)*1.4);msc=lerp(1,.45,m1)*(1-m2);
- sens.position.set(lerp(0,-2.2,m1),lerp(0,.62,m1),0);sens.scale.setScalar(Math.max(.001,msc));sens.visible=msc>.002;
+ const s1=sm(p),m1=sm(p-3),m2=sm((p-4)*1.4);msc=lerp(lerp(OV_S,1,s1),.45,m1)*(1-m2);
+ sens.position.set(lerp(lerp(OV[0][0],0,s1),-2.2,m1),lerp(lerp(OV[0][1],0,s1),.62,m1),0);sens.scale.setScalar(Math.max(.001,msc));sens.visible=msc>.002;
  mgP.set(sens.position.x,sens.position.y+MY*msc,0);mg.position.copy(mgP);mg.scale.setScalar(Math.max(.001,msc));mg.visible=msc>.002;
  th=thAt(tt);mg.rotation.y=th;mcs=Math.cos(th);msn=Math.sin(th);
  if(growT<1){growT=Math.min(1,growT+dt0*.45);tubes.forEach(g=>g.setDrawRange(0,Math.floor(g.index.count*growT/6)*6))}
- lineMat.opacity=.85*(1-.75*sm(p*1.3))*(1-m1);
- arMat.opacity=(1-sm((p-.8)*2))*growT;
+ lineMat.opacity=.85*(1-.75*sm((p-1)*1.3))*(1-m1);
+ arMat.opacity=(1-sm((p-1.8)*2))*growT;
  /* sensor plane field + measured angle */
- if(p<3.2){for(let n=0;n<NA;n++){const px=G[n*2],pz=G[n*2+1],[wx,wz]=fieldAt(px,pz),q=Math.hypot(wx,wz)||1,ux=wx/q,uz=wz/q,Lh=.075,o=n*18;
+ if(p<4.2){for(let n=0;n<NA;n++){const px=G[n*2],pz=G[n*2+1],[wx,wz]=fieldAt(px,pz),q=Math.hypot(wx,wz)||1,ux=wx/q,uz=wz/q,Lh=.075,o=n*18;
    const tx=px+ux*Lh,tz=pz+uz*Lh,bx=px-ux*Lh,bz=pz-uz*Lh;
    ap.set([bx,PY,bz,tx,PY,tz,tx,PY,tz,tx-(ux*ca-uz*sa)*.06,PY,tz-(uz*ca+ux*sa)*.06,tx,PY,tz,tx-(ux*ca+uz*sa)*.06,PY,tz-(uz*ca-ux*sa)*.06],o);
    const v=.05+.45*Math.pow(lvl(q),1.5);for(let j=0;j<18;j++)ac[o+j]=v}
   ag.attributes.position.needsUpdate=true;ag.attributes.color.needsUpdate=true;
   const [wx,wz]=fieldAt(0,0);phiM=Math.atan2(-wz,wx);ar.rotation.y=phiM;
   const deg=((phiM*180/Math.PI)%360+360)%360;angEl.textContent=deg.toFixed(1)+'°';needle.setAttribute('transform',`rotate(${deg.toFixed(1)} 32 32)`)}
- if(p>1.3&&p<2.7){const cnt=Math.floor((((phiM*180/Math.PI)%360+360)%360)/360*4096)&4095;if(cnt!==lastCnt){lastCnt=cnt;for(let b=0;b<12;b++){const on=(cnt>>(11-b))&1;bitEls[b].className=on?'on':'';bitEls[b].textContent=on}cntEl.textContent=cnt}
+ if(p>2.3&&p<3.7){const cnt=Math.floor((((phiM*180/Math.PI)%360+360)%360)/360*4096)&4095;if(cnt!==lastCnt){lastCnt=cnt;for(let b=0;b<12;b++){const on=(cnt>>(11-b))&1;bitEls[b].className=on?'on':'';bitEls[b].textContent=on}cntEl.textContent=cnt}
   const A=Math.sin(QN*phiM)>0?1:0,Bq=Math.cos(QN*phiM)>0?1:0;bAEl.textContent=A;bBEl.textContent=Bq}
  /* morph the particle cloud between chapter a and a+1 */
  const g0=Math.min(1,growT*1.4);
@@ -596,6 +624,7 @@ const loop=()=>{requestAnimationFrame(loop);const dt0=Math.min(clock.getDelta(),
    const e=1+1.3*bl;tmpA[3]=lerp(tmpA[3],tmpB[3],w)*e+.16*bl;tmpA[4]=lerp(tmpA[4],tmpB[4],w)*e+.07*bl;tmpA[5]=lerp(tmpA[5],tmpB[5],w)*e;tmpA[0]=x;tmpA[1]=y;tmpA[2]=z}
   pos[i*3]=tmpA[0];pos[i*3+1]=tmpA[1];pos[i*3+2]=tmpA[2];const gl=a===0?g0:1;col[i*3]=tmpA[3]*gl;col[i*3+1]=tmpA[4]*gl;col[i*3+2]=tmpA[5]*gl}
  pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true;
+ {const lo=1-sm(p*2.2);olabs.style.opacity=lo.toFixed(3);olabs.style.visibility=lo<.02?'hidden':'visible';if(lo>.02){const rc=el.getBoundingClientRect();olab.forEach((a2,k)=>{ov3.set(OV[k][0],OV[k][1]+OV_LY[k],0);pivot.localToWorld(ov3);ov3.project(cam);a2.style.transform=`translate(${((ov3.x*.5+.5)*rc.width).toFixed(1)}px,${((-ov3.y*.5+.5)*rc.height).toFixed(1)}px) translate(-50%,0)`})}}
  r.render(scene,cam)};
 loop();
 };
