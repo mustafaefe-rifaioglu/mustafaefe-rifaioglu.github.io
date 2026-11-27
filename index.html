@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Efe Rifaioğlu · Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+/* VOICE: quiet, exact, minimal; the work speaks, the frame stays silent.
+   IDEA: one signal followed from a magnet's field to a mainframe, project by project.
+   PICTURE: a sticky 3D scene whose single particle system becomes each project in turn.
+   COLOUR and TYPE: monochrome on #121212 (no pure black), off-white text, grey hierarchy; Geist + Geist Mono only.
+   LAYOUT: story with a project bar and switch cards, then projects, FRC, experience, contact with generous space. */
+:root{color-scheme:dark;--bg:#121212;--bg2:#151515;--card:#171717;--line:#232323;--line2:#2e2e2e;--ink:#ededed;--mut:#a1a1a1;--dim:#6b6b6b}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Geist",system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:var(--ink)}
+h1,h2,h3{font-weight:600;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,6.4vw,86px);line-height:.98;letter-spacing:-.045em}
+h2{font-size:clamp(30px,3.6vw,44px);line-height:1.05;letter-spacing:-.035em}
+h3{font-size:19px;line-height:1.3;letter-spacing:-.015em}
+.wrap{max-width:1160px;margin:0 auto}
+.band{padding:clamp(72px,10vw,140px) max(5vw,20px)}
+.lede{color:var(--mut);max-width:58ch;margin:16px 0 0;font-size:17px}
+.mono{font-family:"Geist Mono",ui-monospace,monospace}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;border-radius:999px;font:500 15px "Geist",sans-serif;text-decoration:none;border:1px solid transparent;cursor:pointer;transition:background .2s,border-color .2s,color .2s}
+.btn.pri{background:var(--ink);color:#121212}.btn.pri:hover{background:#fff}
+.btn.ghost{border-color:var(--line2);color:var(--ink);background:transparent}.btn.ghost:hover{border-color:#555}
+.js .rv{opacity:0;transform:translateY(16px);transition:opacity .8s ease,transform .8s ease}.js .rv.in{opacity:1;transform:none}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:24px;padding:14px max(5vw,20px);background:rgba(18,18,18,.8);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.brand{color:var(--ink);text-decoration:none;font-weight:600;letter-spacing:-.02em;flex:none}
+.links{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+.links a{color:var(--mut);text-decoration:none;padding:8px 12px;font-size:14px;white-space:nowrap;border-radius:8px}
+.links a:hover{color:var(--ink)}
+
+/* story */
+#story{position:relative;height:660vh;border-bottom:1px solid var(--line)}
+.sticky{position:sticky;top:0;height:100vh;overflow:hidden;background:radial-gradient(60% 70% at 68% 48%,#1b1b1b 0%,var(--bg) 70%)}
+.stage{position:absolute;inset:0;touch-action:pan-y;cursor:grab}
+.stage.pick{cursor:pointer}
+.stage canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+.shade{position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(18,18,18,.92) 0%,rgba(18,18,18,.6) 30%,rgba(18,18,18,0) 52%)}
+.pbar{position:absolute;top:78px;left:max(5vw,20px);right:max(5vw,20px);display:flex;gap:10px;z-index:4}
+.pbar button{flex:1;display:flex;flex-direction:column;gap:9px;align-items:flex-start;background:none;border:0;padding:6px 0;cursor:pointer;color:var(--dim);font:500 13px "Geist",sans-serif;text-align:left;min-height:44px;transition:color .3s}
+.pbar button i{display:block;width:100%;height:2px;background:var(--line2);border-radius:2px;overflow:hidden;position:relative}
+.pbar button i::after{content:"";position:absolute;inset:0;background:var(--ink);transform-origin:left;transform:scaleX(var(--f,0))}
+.pbar button[aria-current=step]{color:var(--ink)}
+.chap{position:absolute;left:max(5vw,20px);top:0;bottom:0;display:flex;flex-direction:column;justify-content:center;max-width:460px;padding-top:90px;will-change:opacity,transform}
+.chap.c0{justify-content:flex-end;max-width:640px;padding-bottom:clamp(48px,9vh,96px)}
+.chap .tag{color:var(--mut);font-size:14px;margin:0 0 18px}
+.chap .tag b{color:var(--ink);font-weight:500}
+.chap p.body{color:var(--mut);font-size:17px;margin:18px 0 0}
+.chap .facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:22px 0 0;padding:0;list-style:none;color:var(--ink);font-size:14px}
+.chap .facts li::before{content:"— ";color:var(--dim)}
+.cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:30px}
+.readout{position:absolute;bottom:32px;right:max(5vw,20px);display:flex;gap:14px;align-items:center;padding:12px 16px;border:1px solid var(--line2);border-radius:12px;background:rgba(18,18,18,.7);backdrop-filter:blur(8px)}
+.readout svg{width:50px;height:50px;flex:none}
+.readout .v{font:500 26px "Geist Mono",monospace;line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.readout small{display:block;color:var(--mut);font-size:12px;margin-top:6px}
+.switch{position:absolute;inset:0;display:grid;place-content:center;text-align:center;pointer-events:none;opacity:0;background:radial-gradient(50% 50% at 50% 50%,rgba(18,18,18,.94),rgba(18,18,18,.7));z-index:3}
+.switch small{color:var(--mut);font-size:14px}
+.switch b{display:block;font-weight:600;font-size:clamp(40px,7vw,96px);letter-spacing:-.045em;line-height:1;margin-top:10px}
+.cue{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);color:var(--dim);font-size:12px;display:flex;flex-direction:column;align-items:center;gap:6px;pointer-events:none}
+.cue::after{content:"";width:1px;height:26px;background:linear-gradient(var(--mut),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+.tip{position:absolute;z-index:5;pointer-events:none;background:rgba(23,23,23,.95);border:1px solid var(--line2);border-radius:10px;padding:9px 12px;max-width:250px}
+.tip b{display:block;font-weight:500;font-size:14px}
+.tip span{font-size:13px;color:var(--mut)}
+.logic{margin-top:22px;max-width:440px}
+.bits{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px}
+.bits span{display:grid;place-items:center;height:32px;border-radius:6px;border:1px solid var(--line2);font:500 14px "Geist Mono",monospace;color:var(--dim)}
+.bits span.on{background:var(--ink);color:#121212;border-color:var(--ink)}
+.bits span:nth-child(4n){margin-right:4px}
+.ab{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font:400 13px "Geist Mono",monospace;color:var(--mut)}
+.ab b{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
+.nogl{position:absolute;right:5vw;top:50%;color:var(--dim);font-size:14px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;padding:48px max(5vw,20px);border-bottom:1px solid var(--line);max-width:1160px;margin:0 auto}
+.stat b{display:block;font-weight:600;font-size:22px;letter-spacing:-.02em}
+.stat span{color:var(--mut);font-size:14px}
+
+/* projects */
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:32px 0 24px}
+.filters button{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--mut);font:500 14px "Geist",sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);color:#121212;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:26px;display:flex;flex-direction:column;transition:border-color .25s}
+.card:hover{border-color:var(--line2)}
+.card .top{display:flex;justify-content:space-between;gap:10px;font-size:13px;color:var(--dim);margin-bottom:14px}
+.card p{color:var(--mut);margin:10px 0 0;font-size:15px}
+.card .award{margin-top:12px;display:flex;flex-direction:column;gap:2px;color:var(--ink);font-size:15px}
+.tags{display:flex;flex-wrap:wrap;gap:4px 14px;list-style:none;padding:0;margin:auto 0 0;padding-top:20px;font:400 12px "Geist Mono",monospace;color:var(--dim)}
+.card.feat{grid-column:span 2;grid-row:span 2;padding:34px}
+.card.feat h3{font-size:clamp(26px,2.8vw,36px);letter-spacing:-.035em;line-height:1.1}
+.role{list-style:none;padding:0;margin:18px 0 0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;font-size:15px}
+.role li{padding:10px 0;border-top:1px solid var(--line2)}
+
+/* frc */
+.teams{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:48px;margin-top:40px}
+.team .when{color:var(--dim);font-size:14px;margin:6px 0 14px}
+.team ul{margin:0;padding:0;list-style:none}.team li{padding:10px 0;border-top:1px solid var(--line);color:var(--mut);font-size:15px}
+
+/* experience */
+.split{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(32px,6vw,96px)}
+.tl{list-style:none;margin:32px 0 0;padding:0}
+.tl li{padding:22px 0;border-top:1px solid var(--line)}
+.tl .d{font-size:14px;color:var(--dim);margin-top:4px}
+.tl p{margin:8px 0 0;color:var(--mut);max-width:64ch;font-size:15px}
+.mods{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:10px;font-size:14px;color:var(--mut)}
+.mods b{font:500 13px "Geist Mono",monospace;color:var(--ink);margin-right:6px}
+.skills{margin-top:32px}
+.sk{padding:18px 0;border-top:1px solid var(--line)}
+.sk h3{font-size:15px;margin-bottom:6px}
+.sk p{margin:0;color:var(--mut);font-size:15px}
+.lang{display:grid;grid-template-columns:auto 1fr;gap:4px 16px;font-size:15px}
+.lang i{font-style:normal;color:var(--mut)}
+
+/* contact */
+.contact .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:28px}
+.contact p{color:var(--mut);margin:14px 0 0;max-width:52ch}
+.mail{font:400 clamp(17px,2.2vw,22px) "Geist Mono",monospace;overflow-wrap:anywhere;margin-top:20px}
+footer{padding:26px max(5vw,20px);color:var(--dim);font-size:13px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--line)}
+
+@media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}.card.feat{grid-row:auto}.split,.teams{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){
+ .links{display:none}
+ .shade{background:linear-gradient(0deg,rgba(18,18,18,.97) 0%,rgba(18,18,18,.78) 40%,rgba(18,18,18,0) 64%)}
+ .pbar{top:64px;gap:6px}.pbar button{font-size:11px;gap:6px}
+ .chap,.chap.c0{left:20px;right:20px;max-width:none;justify-content:flex-end;padding-bottom:40px}
+ .chap h1{font-size:clamp(40px,11vw,56px)}
+ .chap p.body{font-size:15px}
+ .readout{bottom:auto;top:120px;right:14px;padding:8px 12px}.readout svg{width:38px;height:38px}.readout .v{font-size:19px}
+ .cue{display:none}
+ .grid{grid-template-columns:1fr}.card.feat{grid-column:auto}.role{grid-template-columns:1fr}
+}
+@media(max-width:600px){.stats{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.cue::after{animation:none}.js .rv{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#story">Efe Rifaioğlu</a>
+  <nav class="links" aria-label="Sections"><a href="#projects">Projects</a><a href="#frc">FRC</a><a href="#experience">Experience</a><a href="#contact">Contact</a></nav>
+  <a class="btn pri" style="min-height:36px;padding:0 16px;flex:none" href="https://www.linkedin.com/in/mustafa-efe-rifaio%C4%9Flu/" target="_blank" rel="noopener">LinkedIn</a>
+</header>
+
+<section id="story" aria-label="Scroll story through four projects">
+  <div class="sticky">
+    <div class="stage" id="stage" role="img" aria-label="3D particle scene that changes with each project as you scroll: a magnet's field, a sensor's output, digital pulses, a CAN bus, a rocket launch and a mainframe."></div>
+    <div class="shade"></div>
+    <div class="tip" id="tip" hidden><b></b><span></span></div>
+    <nav class="pbar" id="pbar" aria-label="Projects in this story">
+      <button type="button" data-a="0" data-b="0">Intro<i></i></button>
+      <button type="button" data-a="1" data-b="2" style="flex:2">CAN encoder<i></i></button>
+      <button type="button" data-a="3" data-b="3">FRC<i></i></button>
+      <button type="button" data-a="4" data-b="4">Sunride<i></i></button>
+      <button type="button" data-a="5" data-b="5">IBM Z<i></i></button>
+    </nav>
+    <div class="readout" id="readout">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="29" fill="none" stroke="rgba(255,255,255,.2)" stroke-width="2"/><g id="ticks"></g><g id="needle"><line x1="32" y1="32" x2="32" y2="9" stroke="#ff4b33" stroke-width="2.6" stroke-linecap="round"/></g><circle cx="32" cy="32" r="3.5" fill="#ededed"/></svg>
+      <div><div class="v" id="ang">0.0°</div><small>Field angle at the sensor</small></div>
+    </div>
+
+    <div class="chap c0">
+      <p class="tag">Mechatronic and Robotic Engineering · University of Sheffield</p>
+      <h1>Mustafa Efe Rifaioğlu</h1>
+      <p class="body">I design circuit boards, robots and the systems that tie them together. Scroll through four projects, following one signal from a magnet's field to a mainframe.</p>
+      <div class="cta"><a class="btn pri" href="#projects">See projects</a><a class="btn ghost" href="https://www.linkedin.com/in/mustafa-efe-rifaio%C4%9Flu/" target="_blank" rel="noopener">LinkedIn</a><a class="btn ghost" href="#contact">Contact</a></div>
+    </div>
+    <div class="chap">
+      <p class="tag">Project 1 · <b>CAN encoder</b> · in development</p>
+      <h2>A chip reads the angle</h2>
+      <p class="body">A magnet on the shaft, a magnetic angle sensor below it. The chip measures the direction of the field in its own plane and turns it into sine and cosine. It's the heart of the CAN encoder I'm designing in KiCad, with free, open software, for FRC teams in Turkey.</p>
+      <ul class="facts"><li>Contactless</li><li>Absolute angle</li><li>Open software</li></ul>
+    </div>
+    <div class="chap">
+      <p class="tag">Project 1 · <b>CAN encoder</b> · signal chain</p>
+      <h2>From waves to ones and zeros</h2>
+      <p class="body">Comparators square the sine and cosine into clean highs and lows: the A and B quadrature pulses, 90° apart, so a controller can count steps and tell which way the shaft turns. An ADC also turns the angle into a binary word, here 12 bits, or 4,096 counts per turn.</p>
+      <div class="logic"><div class="bits" id="bits"></div><div class="ab"><span>A <b id="bA">0</b></span><span>B <b id="bB">0</b></span><span><b id="cnt">0</b> / 4096</span></div></div>
+    </div>
+    <div class="chap">
+      <p class="tag">Project 2 · <b>FIRST Robotics Competition</b> · four seasons</p>
+      <h2>Then it talks over CAN</h2>
+      <p class="body">On an FRC robot, encoders, motor controllers and the robot controller share one twisted pair, each bit sent as a voltage difference between CAN-H and CAN-L. I worked on these networks and designed custom robot PCBs with #8054 Flare Robotics, then helped #10396 Mostra.</p>
+      <ul class="facts"><li>CAN bus</li><li>KiCad PCBs</li><li>Vision system</li></ul>
+    </div>
+    <div class="chap">
+      <p class="tag">Project 3 · <b>Project Sunride</b> · launch controller</p>
+      <h2>Continuity before ignition</h2>
+      <p class="body">For our L and M class rocket launch controller I own the continuity test circuit: a small current proves the igniter is connected before anyone is able to fire. Relay logic only, no microcontroller, within UKRA rules.</p>
+      <ul class="facts"><li>2,560–10,240 Ns</li><li>3-motor cluster</li><li>NANUK 910 case</li></ul>
+    </div>
+    <div class="chap">
+      <p class="tag">Project 4 · <b>IBM Z Datathon</b> · Oct 2026</p>
+      <h2>Same rigour, different machine</h2>
+      <p class="body">With Team Hacktrick we built Aegis, which flags insurance claims faked with AI-generated images. I built the transaction layer on IBM Z: a CICS-pattern gateway, COBOL decision rules, privacy rules and IBM Granite prompts.</p>
+      <ul class="facts"><li>In-Person Hub Winner, Manchester</li><li>2nd, AI Innovation Excellence Award</li></ul>
+    </div>
+
+    <div class="switch" id="switch" aria-hidden="true"><small id="swk">Next project</small><b id="swn"></b></div>
+    <div class="cue" id="cue">Scroll</div>
+  </div>
+</section>
+
+<div class="stats">
+  <div class="stat rv"><b>Hub winner</b><span>IBM Z Datathon 2026, Manchester</span></div>
+  <div class="stat rv"><b>4 FRC seasons</b><span>#8054 Flare Robotics, #10396 Mostra</span></div>
+  <div class="stat rv"><b>Bosch R&amp;D</b><span>PLC systems and factory automation</span></div>
+  <div class="stat rv"><b>Project Sunride</b><span>Telemetry systems, student rocketry</span></div>
+</div>
+
+<section class="band" id="projects">
+  <div class="wrap">
+    <h2 class="rv">Projects</h2>
+    <p class="lede rv">Work from university, competitions and student teams.</p>
+    <div class="filters" id="filters">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="hw" aria-pressed="false">Hardware</button>
+      <button type="button" data-f="sw" aria-pressed="false">Software</button>
+    </div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="band" id="frc" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <h2 class="rv">FIRST Robotics Competition</h2>
+    <p class="lede rv">Four seasons building competition robots through high school. FRC is where I learned to take a mechanism from CAD to a wired, programmed machine on the field.</p>
+    <div class="teams">
+      <div class="team rv">
+        <h3>Team #8054 Flare Robotics</h3>
+        <div class="when">9th–11th grade · 3 seasons · mechanical and programming</div>
+        <ul>
+          <li>Designed robot mechanisms in SolidWorks</li>
+          <li>Wrote robot control code as part of the programming team</li>
+          <li>Designed and built custom PCBs in KiCad for the robot</li>
+          <li>Worked on the robot's CAN bus network</li>
+          <li>Helped develop an automated vision system</li>
+        </ul>
+      </div>
+      <div class="team rv">
+        <h3>Team #10396 Mostra</h3>
+        <div class="when">12th grade · 1 season</div>
+        <ul><li>Helped the team in my final year of high school, carrying over design and electronics experience from Flare</li><li>That experience led to my current project: an open CAN encoder for FRC teams in Turkey</li></ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="experience" style="border-top:1px solid var(--line)">
+  <div class="wrap split">
+    <div>
+      <h2 class="rv">Experience and education</h2>
+      <ol class="tl">
+        <li class="rv"><h3>MEng Mechatronic and Robotic Engineering</h3><div class="d">University of Sheffield · 2026 – present</div>
+          <div class="mods"><span><b>ELE127</b>Analogue and Digital Electronics</span><span><b>ELE128</b>Electric and Magnetic Circuits</span><span><b>ELE129</b>Group Project and Engineering Skills</span><span><b>ELE130</b>System Analysis and Machine Learning</span><span><b>ELE131</b>Engineering Modelling and Mathematics</span></div></li>
+        <li class="rv"><h3>Electrical and Electronic Engineer, Telemetry Systems</h3><div class="d">Project Sunride, University of Sheffield · 2026 – present</div>
+          <p>Student rocketry team. I'm working on the launch controller for L and M class motors, owning the continuity test circuit.</p></li>
+        <li class="rv"><h3>In-Person Hub Winner, IBM Z Datathon</h3><div class="d">University of Manchester hub · Oct 2026</div>
+          <p>With Team Hacktrick, as the only University of Sheffield student at the hub. Also 2nd place for the AI Innovation Excellence Award.</p></li>
+        <li class="rv"><h3>R&amp;D Intern</h3><div class="d">Bosch, Turkey · 3 weeks</div>
+          <p>Built PLC systems and learned the processes behind factory-floor automation. Studied how a plastic injection system works alongside the head engineer of the R&amp;D segment.</p></li>
+        <li class="rv"><h3>High school</h3><div class="d">Anatolian High School Diploma and IB Diploma Programme</div>
+          <p>Four FRC seasons alongside my studies, plus KiCad PCB design and 3D work in Blender.</p></li>
+      </ol>
+    </div>
+    <div>
+      <h2 class="rv">Skills</h2>
+      <div class="skills">
+        <div class="sk rv"><h3>Electronics</h3><p>KiCad schematic capture and PCB layout, USB-C power delivery, CAN bus, LTspice, Arduino</p></div>
+        <div class="sk rv"><h3>Mechanical and 3D</h3><p>SolidWorks, Blender modelling and animation, Substance Painter texturing</p></div>
+        <div class="sk rv"><h3>Software</h3><p>C for Arduino, COBOL and CICS patterns on IBM Z, IBM Granite prompting, React, Linux</p></div>
+        <div class="sk rv"><h3>Automation</h3><p>PLC systems and factory automation processes</p></div>
+        <div class="sk rv"><h3>Languages</h3><div class="lang"><b>Turkish</b><i>Native</i><b>English</b><i>Fluent</i><b>German</b><i>B2, Goethe-Zertifikat</i></div></div>
+        <div class="sk rv"><h3>Outside the lab</h3><p>Amateur radio, military aviation and naval history, chess (about 1700 on Lichess, working toward FIDE Candidate Master), Soviet-era mechanical watches</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band contact" id="contact" style="border-top:1px solid var(--line)">
+  <div class="wrap">
+    <div>
+      <h2>Get in touch</h2>
+      <p>Open to internships, placements, student team collaborations and FRC teams interested in the CAN encoder.</p>
+      <div class="mail">mustafaefe.rifaioglu@gmail.com</div>
+    </div>
+    <div class="cta" style="margin:0">
+      <button class="btn pri" type="button" id="copy">Copy email</button>
+      <a class="btn ghost" href="mailto:mustafaefe.rifaioglu@gmail.com">Send email</a>
+      <a class="btn ghost" href="https://www.linkedin.com/in/mustafa-efe-rifaio%C4%9Flu/" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<footer><span>© 2026 Mustafa Efe Rifaioğlu · Sheffield, UK</span><span>The magnetic field is computed live from a surface-charge model of the magnet.</span></footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+/* ---------- page content ---------- */
+const PROJ=[
+ {cat:'sw',feat:1,ref:'Aegis',when:'Oct 2026',title:'Aegis: AI fraud detection on IBM Z',award:['In-Person Hub Winner, Manchester','2nd place, AI Innovation Excellence Award'],
+  text:'With Team Hacktrick (Tamer Güven, Berke Tunç, Yağız Kaan Şen) at the University of Manchester hub, we built a system on IBM Z that helps insurers catch scam claims made with AI-generated images of cars and belongings. I owned the transaction layer:',
+  role:['CICS-pattern transaction gateway','COBOL decision rule and decision policy','Privacy rules for claim data','IBM Granite prompts and the website interface'],tags:['IBM Z','LinuxONE','COBOL','CICS','Granite']},
+ {cat:'hw',ref:'ENC-01',when:'2026',title:'Open CAN magnetic encoder',text:'A CANcoder-style absolute encoder with free software, designed in KiCad for FRC teams in Turkey.',tags:['KiCad','CAN','FRC']},
+ {cat:'hw',ref:'STUSB4500',when:'Nov 2026',title:'USB-C power delivery board',text:'A USB-C PD sink around the STUSB4500, with ESD protection and the CC lines done to spec.',tags:['KiCad','USB PD','ESD']},
+ {cat:'hw',ref:'Sunride',when:'2026',title:'Rocket launch controller',text:'A UKRA-compliant L/M launch box for Project Sunride. My part is the continuity test circuit.',tags:['Relays','Safety','Rocketry']},
+ {cat:'hw',ref:'#8054',when:'High school',title:'FRC robot electronics',text:'Custom PCBs in KiCad, CAN bus wiring and work on an automated vision system for Flare Robotics.',tags:['KiCad','CAN','Vision']},
+ {cat:'sw',ref:'ELE129',when:'2026',title:'Arduino robot in C',text:'Beacon seeking and obstacle avoidance for a simulated robot in Tinkercad, part of my first-year group project module.',tags:['C','Arduino','Tinkercad']}
+];
+const grid=$('#grid');
+const renderProj=f=>{grid.innerHTML=PROJ.filter(p=>f==='all'||p.cat===f).map(p=>`<article class="card${p.feat?' feat':''}"><div class="top"><span class="ref">${esc(p.ref)}</span><span>${esc(p.when)}</span></div><h3>${esc(p.title)}</h3>${p.award?`<div class="award">${p.award.map(a=>`<span>${esc(a)}</span>`).join('')}</div>`:''}<p>${esc(p.text)}</p>${p.role?`<ul class="role">${p.role.map(r=>`<li>${esc(r)}</li>`).join('')}</ul>`:''}<ul class="tags">${p.tags.map(t=>`<li>${esc(t)}</li>`).join('')}</ul></article>`).join('')};
+document.querySelectorAll('#filters button').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('#filters button').forEach(x=>x.setAttribute('aria-pressed',x===b?'true':'false'));renderProj(b.dataset.f)}));
+renderProj('all');
+grid.addEventListener('pointermove',e=>{const c=e.target.closest('.card');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--mx',(e.clientX-r.left)+'px');c.style.setProperty('--my',(e.clientY-r.top)+'px')});
+$('#copy').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText('mustafaefe.rifaioglu@gmail.com');b.textContent='Copied'}catch(_){b.textContent='Select the address'}setTimeout(()=>b.textContent='Copy email',2200)});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add('in');io.unobserve(en.target)}}),{threshold:.12});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+$('#ticks').innerHTML=Array.from({length:12},(_,i)=>`<line x1="32" y1="5" x2="32" y2="${i%3?9:12}" stroke="rgba(255,255,255,.5)" stroke-width="1.5" transform="rotate(${i*30} 32 32)"/>`).join('');
+const needle=$('#needle'),angEl=$('#ang'),readout=$('#readout'),cue=$('#cue');
+
+/* ---------- scroll story ---------- */
+const story=$('#story'),chaps=[...document.querySelectorAll('.chap')],pbtn=[...document.querySelectorAll('#pbar button')],sw=$('#switch'),swn=$('#swn'),NCH=chaps.length;
+let prog=0;const BND=[[.5,'CAN encoder'],[2.5,'FIRST Robotics Competition'],[3.5,'Project Sunride'],[4.5,'IBM Z Datathon']];
+const sm=x=>{x=Math.min(1,Math.max(0,x));return x*x*(3-2*x)};
+const readProg=()=>{const r=story.getBoundingClientRect(),tot=Math.max(1,story.offsetHeight-innerHeight);prog=Math.min(1,Math.max(0,-r.top/tot))*(NCH-1)};
+const paint=()=>{chaps.forEach((c,i)=>{const d=prog-i,o=Math.max(0,1-Math.abs(d)*2.6);c.style.opacity=o.toFixed(3);c.style.transform=`translateY(${(-d*46).toFixed(1)}px)`;c.style.visibility=o<.01?'hidden':'visible';c.style.pointerEvents=o>.5?'auto':'none'});
+ pbtn.forEach(b=>{const a=+b.dataset.a,bb=+b.dataset.b,f=Math.min(1,Math.max(0,(prog-a+.5)/(bb-a+1)));b.querySelector('i').style.setProperty('--f',f.toFixed(3));b.setAttribute('aria-current',prog>=a-.5&&prog<bb+.5?'step':'false')});
+ let so=0,nm='';BND.forEach(([b,n])=>{const o=Math.max(0,1-Math.abs(prog-b)*5.5);if(o>so){so=o;nm=n}});sw.style.opacity=so.toFixed(3);if(nm&&swn.textContent!==nm)swn.textContent=nm;
+ readout.style.opacity=(1-sm((prog-2.2)*1.6)).toFixed(3);cue.style.opacity=(1-sm(prog*3)).toFixed(3)};
+const onScroll=()=>{readProg();paint()};
+addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
+pbtn.forEach(b=>b.addEventListener('click',()=>{const i=+b.dataset.a,tot=story.offsetHeight-innerHeight;scrollTo({top:story.offsetTop+tot*i/(NCH-1)+2,behavior:RM?'auto':'smooth'})}));
+
+/* ---------- 3D ---------- */
+const init3D=()=>{
+const T=THREE,el=$('#stage');
+const lin=m=>{m.color.convertSRGBToLinear();if(m.emissive)m.emissive.convertSRGBToLinear();return m};
+const M=(c,o)=>lin(new T.MeshStandardMaterial(Object.assign({color:c,roughness:.5,metalness:0},o||{})));
+const MAT={tin:M(0xd8dade,{metalness:1,roughness:.3}),epoxy:M(0x1a1b1d,{roughness:.72}),nickel:M(0xdfe2e6,{metalness:.9,roughness:.22})};
+const tex=(w,h,draw)=>{const c=document.createElement('canvas');c.width=w;c.height=h;draw(c.getContext('2d'),w,h);const t=new T.CanvasTexture(c);t.encoding=T.sRGBEncoding;return t};
+const mesh=(g,m,x=0,y=0,z=0)=>{const o=new T.Mesh(g,m);o.position.set(x,y,z);return o};
+const B=(w,h,d,m,x,y,z)=>mesh(new T.BoxGeometry(w,h,d),m,x,y,z);
+const C=(rt,rb,h,m,x,y,z,s=32)=>mesh(new T.CylinderGeometry(rt,rb,h,s),m,x,y,z);
+const R=(w,h,d,r,m,x,y,z)=>{const bv=Math.min(r*.5,h*.3,.04),W=w-2*bv,D=d-2*bv,rr=Math.max(Math.min(r-bv,W/2,D/2),.001),s=new T.Shape();
+ s.moveTo(-W/2+rr,-D/2);s.lineTo(W/2-rr,-D/2);s.quadraticCurveTo(W/2,-D/2,W/2,-D/2+rr);s.lineTo(W/2,D/2-rr);s.quadraticCurveTo(W/2,D/2,W/2-rr,D/2);s.lineTo(-W/2+rr,D/2);s.quadraticCurveTo(-W/2,D/2,-W/2,D/2-rr);s.lineTo(-W/2,-D/2+rr);s.quadraticCurveTo(-W/2,-D/2,-W/2+rr,-D/2);
+ const g=new T.ExtrudeGeometry(s,{depth:Math.max(h-2*bv,.001),bevelEnabled:true,bevelThickness:bv,bevelSize:bv,bevelSegments:3,curveSegments:8});g.rotateX(-Math.PI/2);g.translate(0,-(h-2*bv)/2,0);return mesh(g,m,x,y,z)};
+
+/* renderer, studio environment, lights */
+const r=new T.WebGLRenderer({antialias:true,alpha:true});r.setPixelRatio(Math.min(devicePixelRatio,2));r.outputEncoding=T.sRGBEncoding;r.toneMapping=T.ACESFilmicToneMapping;r.toneMappingExposure=1.2;
+r.shadowMap.enabled=true;r.shadowMap.type=T.PCFSoftShadowMap;el.appendChild(r.domElement);
+const scene=new T.Scene();
+{const s=new T.Scene();s.add(new T.Mesh(new T.BoxGeometry(12,12,12),new T.MeshBasicMaterial({color:0x08080a,side:T.BackSide})));
+ const pan=(w,h,x,y,z,rx,ry,k)=>{const m=mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(k,k,k),side:T.DoubleSide}),x,y,z);m.rotation.set(rx,ry,0);s.add(m)};
+ pan(6,2.5,0,5.8,0,Math.PI/2,0,2.6);pan(2,4,-5.8,1.5,1,0,Math.PI/2,1.2);pan(1.5,4,5.8,1,-1,0,-Math.PI/2,2);pan(6,.8,0,1.5,-5.8,0,0,.8);
+ const pm=new T.PMREMGenerator(r);scene.environment=pm.fromScene(s,.035).texture;pm.dispose()}
+const cam=new T.PerspectiveCamera(32,1,.1,100);
+scene.add(new T.HemisphereLight(0xffffff,0x1a1a1a,.25));
+const key=new T.DirectionalLight(0xffffff,1.7);key.position.set(3.5,8,4.5);key.castShadow=true;key.shadow.mapSize.set(2048,2048);{const sc=key.shadow.camera;sc.left=sc.bottom=-5;sc.right=sc.top=5;sc.near=1;sc.far=25}key.shadow.bias=-.0003;key.shadow.normalBias=.02;scene.add(key);
+const rim=new T.DirectionalLight(0xffffff,1.1);rim.position.set(-6,3.5,-5);scene.add(rim);
+const anchor=new T.Group(),pivot=new T.Group();anchor.add(pivot);scene.add(anchor);
+const ground=mesh(new T.PlaneGeometry(40,40),new T.ShadowMaterial({opacity:.5}),0,0,0);ground.rotation.x=-Math.PI/2;ground.receiveShadow=true;anchor.add(ground);
+let aspect=1,mobile=false;
+const fit=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h)return;r.setSize(w,h,false);aspect=w/h;cam.aspect=aspect;mobile=w<760;
+ cam.fov=mobile?52:32;if(mobile)cam.setViewOffset(w,h,0,h*.19,w,h);else cam.setViewOffset(w,h,-w*(aspect>1.5?.2:.16),-h*.03,w,h);cam.updateProjectionMatrix()};
+new ResizeObserver(fit).observe(el);fit();
+
+/* drag to turn */
+let uy=0,vy=0,drag=false,lx=0,moved=0;
+el.addEventListener('pointerdown',e=>{drag=true;moved=0;lx=e.clientX;try{el.setPointerCapture(e.pointerId)}catch(_){}});
+el.addEventListener('pointermove',e=>{if(!drag){hover(e);return}const dx=e.clientX-lx;lx=e.clientX;moved+=Math.abs(dx);uy+=dx*.008;vy=dx*.008;hover(null)});
+const up=e=>{if(drag&&moved<6&&e.type==='pointerup')hover(e);drag=false};el.addEventListener('pointerup',up);el.addEventListener('pointercancel',up);el.addEventListener('pointerleave',()=>hover(null));
+
+/* ===== physics: diametric magnet as surface charge, sigma = M.n = cos(phi) ===== */
+const A=.6,HM=.45,MY=.95,PY=.375,RB=2.7;
+const Q=[];{const NP=64,NZ=10;for(let k=0;k<NP;k++){const ph=(k+.5)/NP*Math.PI*2,c=Math.cos(ph);for(let j=0;j<NZ;j++)Q.push(A*c,-HM/2+(j+.5)/NZ*HM,A*Math.sin(ph),c*A*(Math.PI*2/NP)*(HM/NZ))}}
+const NQ=Q.length;
+const Hf=(x,y,z,o)=>{let hx=0,hy=0,hz=0;for(let i=0;i<NQ;i+=4){const dx=x-Q[i],dy=y-Q[i+1],dz=z-Q[i+2],r2=dx*dx+dy*dy+dz*dz,q=Q[i+3]/(r2*Math.sqrt(r2));hx+=dx*q;hy+=dy*q;hz+=dz*q}o[0]=hx;o[1]=hy;o[2]=hz;return Math.hypot(hx,hy,hz)};
+const tmp=[0,0,0],L1=Math.log10(Hf(A*1.04,0,0,tmp)),L0=Math.log10(Hf(RB,0,0,tmp));
+const lvl=m=>Math.min(1,Math.max(0,(Math.log10(m)-L0)/(L1-L0)));
+const inside=(x,y,z)=>x*x+z*z<A*A&&Math.abs(y)<HM/2;
+const trace=(x,y,z)=>{const P=[x,y,z],S=[],k=[[0,0,0],[0,0,0],[0,0,0],[0,0,0]],f=(a,b,c,o)=>{const m=Hf(a,b,c,o);o[0]/=m;o[1]/=m;o[2]/=m;return m};
+ S.push(lvl(f(x,y,z,k[0])));
+ for(let n=0;n<900;n++){const h=Math.min(.07,Math.max(.01,.03*Math.hypot(x,y,z)-.01));
+  f(x,y,z,k[0]);f(x+k[0][0]*h/2,y+k[0][1]*h/2,z+k[0][2]*h/2,k[1]);f(x+k[1][0]*h/2,y+k[1][1]*h/2,z+k[1][2]*h/2,k[2]);f(x+k[2][0]*h,y+k[2][1]*h,z+k[2][2]*h,k[3]);
+  x+=h/6*(k[0][0]+2*k[1][0]+2*k[2][0]+k[3][0]);y+=h/6*(k[0][1]+2*k[1][1]+2*k[2][1]+k[3][1]);z+=h/6*(k[0][2]+2*k[1][2]+2*k[2][2]+k[3][2]);
+  if(inside(x,y,z)||x*x+y*y+z*z>RB*RB)break;P.push(x,y,z);S.push(lvl(Hf(x,y,z,tmp)))}
+ return {P,S}};
+const glow=(s,o,i)=>{const v=.015+.9*Math.pow(s,1.9),w=Math.pow(s,4);o[i]=Math.min(1,v*(1+.35*w));o[i+1]=v*(1-.25*w);o[i+2]=v*(1-.4*w)};
+
+/* magnet with field-line tubes */
+const mg=new T.Group();pivot.add(mg);
+const prof=[[0,-HM/2],[A-.035,-HM/2],[A,-HM/2+.035],[A,HM/2-.035],[A-.035,HM/2],[0,HM/2]].map(([a,b])=>new T.Vector2(a,b));
+const magM=mesh(new T.LatheGeometry(prof,128),MAT.nickel);magM.castShadow=true;magM.userData.info=['Diametric magnet','Magnetised across its diameter. Every field line is integrated live from a surface-charge model and turns with it.'];mg.add(magM);
+const lineMat=new T.MeshBasicMaterial({vertexColors:true,transparent:true,opacity:.85,blending:T.AdditiveBlending,depthWrite:false});
+const lines=[],tubes=[];
+const seeds=[];[-72,-48,-24,0,24,48,72].forEach(d=>[-.17,0,.17].forEach(y=>seeds.push([d,y])));[-60,-30,0,30,60].forEach(d=>[-.215,.215].forEach(y=>seeds.push([d,y])));
+seeds.forEach(([d,y])=>{const ph=d*Math.PI/180,{P,S}=trace(A*1.015*Math.cos(ph),y,A*1.015*Math.sin(ph));if(P.length<12)return;
+ const n=P.length/3,cl=new Float32Array(n);for(let i=1;i<n;i++)cl[i]=cl[i-1]+Math.hypot(P[i*3]-P[i*3-3],P[i*3+1]-P[i*3-2],P[i*3+2]-P[i*3-1]);
+ lines.push({P,S:Float32Array.from(S),cl,L:cl[n-1],n});
+ const pts=[];for(let i=0;i<n;i+=2)pts.push(new T.Vector3(P[i*3],P[i*3+1],P[i*3+2]));if((n-1)%2)pts.push(new T.Vector3(P[n*3-3],P[n*3-2],P[n*3-1]));
+ const curve=new T.CatmullRomCurve3(pts,false,'centripetal'),seg=Math.min(320,Math.max(40,pts.length*2)),rad=6,g=new T.TubeGeometry(curve,seg,.0055,rad,false);
+ const col=new Float32Array(g.attributes.position.count*3),v=new T.Vector3();
+ for(let i=0;i<=seg;i++){curve.getPointAt(i/seg,v);const s=lvl(Hf(v.x,v.y,v.z,tmp));for(let j=0;j<=rad;j++)glow(s,col,(i*(rad+1)+j)*3)}
+ g.setAttribute('color',new T.BufferAttribute(col,3));const tm=new T.Mesh(g,lineMat);tm.renderOrder=2;mg.add(tm);tubes.push(g)});
+const nL=lines.length;
+
+/* sensor IC with its in-plane field arrows */
+const sens=new T.Group();pivot.add(sens);
+const chip=new T.Group();chip.userData.info=['Magnetic angle sensor IC','Measures the direction of the field in its own plane: the red arrow. That angle is the shaft angle.'];
+chip.add(R(.98,.27,.78,.03,MAT.epoxy,0,.2,0));chip.add(C(.035,.035,.005,M(0x3a3b3e),-.33,.337,-.24,20));
+for(let i=0;i<4;i++){const x=(-.5+(i+.5)/4)*.86;for(const sg of[-1,1]){chip.add(B(.09,.04,.1,MAT.tin,x,.22,sg*.44));chip.add(B(.09,.2,.035,MAT.tin,x,.12,sg*.5));chip.add(B(.09,.03,.12,MAT.tin,x,.015,sg*.56))}}
+chip.traverse(c=>{if(c.isMesh){c.castShadow=true;c.receiveShadow=true}});sens.add(chip);
+const pick=[magM,chip];
+const G=[];for(let gx=-1.5;gx<=1.51;gx+=.2)for(let gz=-1.5;gz<=1.51;gz+=.2){const q=Math.hypot(gx,gz);if(q<1.42&&q>.15)G.push(gx,gz)}
+const NA=G.length/2,ap=new Float32Array(NA*18),ac=new Float32Array(NA*18),ag=new T.BufferGeometry();ag.setAttribute('position',new T.BufferAttribute(ap,3));ag.setAttribute('color',new T.BufferAttribute(ac,3));
+const arMat=new T.LineBasicMaterial({vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false});const arrows=new T.LineSegments(ag,arMat);arrows.frustumCulled=false;sens.add(arrows);
+const RED=M(0xff4b33,{emissive:0xff4b33,emissiveIntensity:.9,roughness:.4}),ar=new T.Group();
+{const sh=new T.CylinderGeometry(.02,.02,.4,16);sh.rotateZ(Math.PI/2);ar.add(mesh(sh,RED,-.03,0,0));const cn=new T.ConeGeometry(.055,.14,24);cn.rotateZ(-Math.PI/2);ar.add(mesh(cn,RED,.23,0,0))}ar.position.y=PY+.01;sens.add(ar);
+
+/* mainframe outline for the last chapter */
+const frameMat=new T.LineBasicMaterial({color:0x9a9ea8,transparent:true,opacity:0});
+const frame=new T.LineSegments(new T.EdgesGeometry(new T.BoxGeometry(.98,2.05,.98)),frameMat);frame.position.set(1.3,1.17,0);pivot.add(frame);
+
+/* ===== one particle system that every chapter reshapes ===== */
+const N=3600;let sd=8054;const rnd=()=>{sd=(sd*16807)%2147483647;return(sd-1)/2147483646};
+const r1=new Float32Array(N),r2=new Float32Array(N),r3=new Float32Array(N);for(let i=0;i<N;i++){r1[i]=rnd();r2[i]=rnd();r3[i]=rnd()}
+const fd=new Float32Array(N),fi=new Uint16Array(N);for(let i=0;i<N;i++)fd[i]=r1[i]*lines[i%nL].L;
+const pos=new Float32Array(N*3),col=new Float32Array(N*3),pg=new T.BufferGeometry();
+pg.setAttribute('position',new T.BufferAttribute(pos,3));pg.setAttribute('color',new T.BufferAttribute(col,3));
+const spr=tex(64,64,(c,w)=>{const gr=c.createRadialGradient(w/2,w/2,0,w/2,w/2,w/2);gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,'rgba(255,240,232,.7)');gr.addColorStop(1,'rgba(255,130,100,0)');c.fillStyle=gr;c.fillRect(0,0,w,w)});
+const ptsMat=new T.PointsMaterial({size:.075,map:spr,vertexColors:true,transparent:true,blending:T.AdditiveBlending,depthWrite:false,sizeAttenuation:true});
+const cloud=new T.Points(pg,ptsMat);cloud.frustumCulled=false;cloud.renderOrder=3;pivot.add(cloud);
+const bits=new Uint8Array(96);for(let i=0;i<96;i++)bits[i]=(i%32)<5?0:(rnd()>.45?1:0);
+const bitAt=(x,t)=>bits[((Math.floor(x*5-t*7)%96)+96)%96];
+let th=0,tt=RM?3:0,phiM=0;const thAt=t=>.9*t-(.7/.33)*Math.cos(.33*t)+2.12;const phAt=t=>thAt(t)+Math.PI;const mgP=new T.Vector3(),hb=[0,0,0];let msc=1,mcs=1,msn=0;
+const QN=6,NODES=[-2.2,-.75,.7,2.15],ca=Math.cos(.45),sa=Math.sin(.45);
+const shape=(k,i,t,dt,o)=>{
+ if(k===0){const l=lines[i%nL];let j=fi[i];const d=fd[i];while(j<l.n-2&&l.cl[j+1]<d)j++;fi[i]=j;const f=Math.min(1,(d-l.cl[j])/Math.max(1e-6,l.cl[j+1]-l.cl[j])),s=l.S[j];
+  const x=l.P[j*3]+(l.P[j*3+3]-l.P[j*3])*f,y=l.P[j*3+1]+(l.P[j*3+4]-l.P[j*3+1])*f,z=l.P[j*3+2]+(l.P[j*3+5]-l.P[j*3+2])*f;
+  o[0]=mgP.x+msc*(mcs*x+msn*z);o[1]=mgP.y+msc*y;o[2]=mgP.z+msc*(-msn*x+mcs*z);glow(.25+.75*s,o,3);
+  fd[i]+=dt*(.18+1.5*Math.pow(s,1.4));if(fd[i]>=l.L){fd[i]=0;fi[i]=0}return}
+ if(k===1){const u=r1[i],ph=phAt(t-u*3.2),x=.8+2.6*u,j=(r3[i]-.5)*.03,b=.95-.5*u;
+  if(i&1){o[0]=x;o[1]=1.35+.3*Math.sin(ph)+j;o[2]=(r2[i]-.5)*.05}else{o[0]=x;o[1]=.55+.3*Math.cos(ph)+j;o[2]=(r2[i]-.5)*.05}
+  o[3]=b;o[4]=b*.96;o[5]=b*.92;return}
+ if(k===2){const u=r1[i],ph=phAt(t-u*3.2),x=.8+2.6*u,j=(r3[i]-.5)*.025,lv=Math.tanh(7*Math.sin(QN*ph+((i&1)?0:Math.PI/2)));
+  o[0]=x;o[1]=((i&1)?1.35:.55)+.28*lv+j;o[2]=(r2[i]-.5)*.05;const b=(.5+.25*(lv+1))*(1-.4*u);o[3]=b;o[4]=b*.97;o[5]=b*.94;return}
+ if(k===3){const m=i%10;if(m<7){const w=m&1,x=-2.6+5.2*((r1[i]+t*.04)%1),bit=bitAt(x,t),sep=bit?.17:.035,tw=x*12.6+(w?Math.PI:0);
+   o[0]=x;o[1]=.9+(w?-sep:sep)+.06*Math.cos(tw);o[2]=.06*Math.sin(tw);const b=bit?1:.32;o[3]=b;o[4]=b*.95;o[5]=b*.9}
+  else{const nx=NODES[i%4],f=Math.floor(r1[i]*6),a=r2[i]-.5,b=r3[i]-.5,h=.19;let x=a*2*h,y=b*2*h,z=(f&1?1:-1)*h;if(f>3){x=(f&1?1:-1)*h;z=a*2*h}else if(f>1){y=(f&1?1:-1)*h;z=b*2*h}
+   o[0]=nx+x;o[1]=.9+y;o[2]=z;const v=.45+.25*Math.sin(t*3+i);o[3]=v;o[4]=v;o[5]=v}return}
+ if(k===4){const cyc=7.5,tc=t%cyc,F=3.4,fly=tc>F?tc-F:0,RX=1.05,riseAt=a=>a>0?.55*a*a+.15*a:0,rise=riseAt(fly),back=tc<.8?tc/.8:1,m=i%20,fr=(r1[i]*13.37)%1;
+  let x=RX,y=.12,z=0,v=0,warm=0;
+  if(m<6){const e=Math.floor(r1[i]*20),u=r2[i],X0=-1.95,X1=-.85,Y1=.5,Z=.36;v=.55;
+   if(e<4){x=X0+(X1-X0)*u;y=(e&1)?Y1:0;z=(e&2)?Z:-Z}
+   else if(e<8){x=(e&1)?X1:X0;y=Y1*u;z=(e&2)?Z:-Z}
+   else if(e<12){x=(e&1)?X1:X0;y=(e&2)?Y1:0;z=-Z+2*Z*u}
+   else if(e<16){const L=.72,q=e-12;let ls;if(q<2){x=X0+(X1-X0)*u;ls=q?L:0}else{x=q===2?X0:X1;ls=L*u}y=Y1+ls*.97;z=-Z-ls*.26}
+   else if(e===16){const an=u*6.283;x=-1.75+Math.cos(an)*.05;y=Y1+.01;z=-.15+Math.sin(an)*.05;v=.85}
+   else if(e===17){const an=u*6.283;x=-1.5+Math.floor(r3[i]*3)*.2+Math.cos(an)*.04;y=Y1+.01;z=-.1+Math.sin(an)*.04;v=.85}
+   else if(e===18){x=-1.45+(u-.5)*.34;y=Y1+.01;z=.17+(r3[i]-.5)*.1;v=.5}
+   else{const an=u*6.283;x=-1.05+Math.cos(an)*.03;y=Y1+.02;z=.17+Math.sin(an)*.03;v=tc>F-.4&&tc<F?1:(Math.sin(t*6)>0?.9:.2);warm=1}}
+  else if(m<8){const u=r1[i];x=-.85+(RX-.3+.85)*u;y=.14-.1*u-.12*Math.sin(Math.PI*u);z=(r2[i]-.5)*.02;v=tc>F-.35&&tc<F+.15?1:.22+.6*Math.max(0,Math.sin((u-t*.45)*18))}
+  else if(m<9){if(r2[i]<.55){x=RX+.2;y=.02+r1[i]*2.3;z=0}else{const an=r1[i]*6.283,rr=.32*Math.sqrt(r3[i]);x=RX+Math.cos(an)*rr;y=.02;z=Math.sin(an)*rr}v=.42}
+  else if(m<15){const y0=.12+rise,pt=r3[i];let an=r2[i]*6.283,rr;
+   if(pt<.62){rr=.085;y=y0+fr*1.25}else if(pt<.82){const h=fr*.32;rr=.085*(1-h/.32);y=y0+1.25+h}else{const fy=fr*.34;an=Math.floor(r2[i]*4)*Math.PI/2+Math.PI/4;rr=.085+((r1[i]*7.77)%1)*.17*(1-fy/.34);y=y0+fy}
+   x=RX+Math.cos(an)*rr;z=Math.sin(an)*rr;v=.88*back*(rise>9?0:1)}
+  else{if(fly>0&&fly<3.8){const a=(r1[i]*.6+fly)%.6,te=fly-a;
+    if(r3[i]<.22&&fly<1.6){const g=fly;x=RX+(r2[i]-.5)*g*2.6;y=.04+r1[i]*.16*g;z=((r1[i]*5.3)%1-.5)*g*1.5;v=.55*(1-g/1.6)}
+    else if(te>=0){const sp=a*(.4+r2[i]);x=RX+(r3[i]-.5)*sp*.45;y=.12+riseAt(te)-a*1.7-.04;z=((r1[i]*5.3)%1-.5)*sp*.45;v=(1-a/.6)*(fly<3.2?1:(3.8-fly)/.6)}
+    warm=1}}
+  o[0]=x;o[1]=y;o[2]=z;if(warm){o[3]=v;o[4]=v*.64;o[5]=v*.42}else{o[3]=v;o[4]=v*.97;o[5]=v*.94}return}
+ {const m=i%20;if(m<9){const gx=Math.floor(r1[i]*6),gy=Math.floor(r2[i]*12),gz=Math.floor(r3[i]*6);o[0]=1.3+(gx/5-.5)*.8;o[1]=.2+gy/11*1.9;o[2]=(gz/5-.5)*.8;const v=.3+.45*Math.max(0,Math.sin(t*2.2+i*1.7));o[3]=v;o[4]=v;o[5]=v}
+  else{const ly=[.45,.8,1.15,1.5,1.85][i%5],lz=i%2?.18:-.18,u=(r1[i]+t*.11)%1;let x=-1.4+2.25*u,y=ly;const bad=m>=18;
+   if(bad&&x>.1){const e=x-.1;x=.1+e*.55;y=ly-e*e*1.7;o[3]=1;o[4]=.3;o[5]=.2}else{const v=.85*Math.min(1,(.85-x)*1.2+.2);o[3]=v;o[4]=v;o[5]=v}
+   o[0]=x;o[1]=y;o[2]=lz+(r2[i]-.5)*.04}}
+};
+
+/* camera keyframes per chapter: look point and offset (pivot space) */
+const KF=[{l:[0,.8,0],o:[0,3.6,7.1],yaw:-.5,pit:.12},{l:[1.2,.9,0],o:[-.2,1.6,6.2],yaw:-.15,pit:.04},{l:[1.55,.95,0],o:[.25,1.25,6.1],yaw:-.04,pit:.02},{l:[0,.9,0],o:[0,1.9,7],yaw:0,pit:0},{l:[-.35,1.05,0],o:[.2,1.3,7.6],yaw:.3,pit:.04},{l:[.75,1.1,0],o:[-1.5,1.6,7.4],yaw:-.15,pit:0}];
+const lerp=(a,b,f)=>a+(b-a)*f,va=new T.Vector3(),vb=new T.Vector3();
+const tmpA=new Float32Array(6),tmpB=new Float32Array(6);
+let growT=RM?1:0,lastCnt=-1;
+const bitsEl=$('#bits');bitsEl.innerHTML='<span>0</span>'.repeat(12);const bitEls=[...bitsEl.children],cntEl=$('#cnt'),bAEl=$('#bA'),bBEl=$('#bB');
+const fieldAt=(px,pz)=>{const m=Hf(mcs*px-msn*pz,PY-MY,msn*px+mcs*pz,hb);return [mcs*hb[0]+msn*hb[2],-msn*hb[0]+mcs*hb[2],m]};
+
+/* hover info */
+const tip=$('#tip'),ray=new T.Raycaster(),ndc=new T.Vector2();
+function hover(e){if(!e||prog>1.4){tip.hidden=true;el.classList.remove('pick');return}const rc=el.getBoundingClientRect();ndc.set((e.clientX-rc.left)/rc.width*2-1,-(e.clientY-rc.top)/rc.height*2+1);ray.setFromCamera(ndc,cam);
+ const hit=ray.intersectObjects(pick,true)[0];let o=hit&&hit.object;while(o&&!o.userData.info)o=o.parent;
+ if(!o){tip.hidden=true;el.classList.remove('pick');return}
+ tip.querySelector('b').textContent=o.userData.info[0];tip.querySelector('span').textContent=o.userData.info[1];tip.hidden=false;el.classList.add('pick');
+ const x=Math.min(e.clientX-rc.left+16,rc.width-270);tip.style.left=x+'px';tip.style.top=(e.clientY-rc.top+16)+'px'}
+
+let vis=true;new IntersectionObserver(en=>{vis=en[0].isIntersecting}).observe(el);
+const clock=new T.Clock();
+const loop=()=>{requestAnimationFrame(loop);const dt0=Math.min(clock.getDelta(),.05);if(!vis||document.hidden)return;const dt=RM?0:dt0;tt+=dt;
+ const p=prog,a=Math.min(NCH-2,Math.floor(p)),f=sm((p-a-.12)/.76);
+ /* camera */
+ const ka=KF[a],kb=KF[a+1],L=[0,1,2].map(j=>lerp(ka.l[j],kb.l[j],f)),O=[0,1,2].map(j=>lerp(ka.o[j],kb.o[j],f)),zk=aspect<.7?1.5:aspect<.9?1.35:aspect<1.25?1.15:1;
+ if(!drag){vy*=.93;uy+=vy;uy*=.985}
+ pivot.rotation.set(lerp(ka.pit,kb.pit,f),lerp(ka.yaw,kb.yaw,f)+uy+(p<1?(1-p)*Math.sin(tt*.25)*.25:0),0);
+ va.set(L[0],L[1],L[2]);anchor.localToWorld(va);cam.position.set(va.x+O[0]*zk*anchor.scale.x,va.y+O[1]*zk*anchor.scale.x,va.z+O[2]*zk*anchor.scale.x);cam.lookAt(va);
+ /* magnet + sensor travel: centre stage, then become CAN node 0, then leave */
+ const m1=sm(p-2),m2=sm((p-3)*1.4);msc=lerp(1,.45,m1)*(1-m2);
+ sens.position.set(lerp(0,-2.2,m1),lerp(0,.62,m1),0);sens.scale.setScalar(Math.max(.001,msc));sens.visible=msc>.002;
+ mgP.set(sens.position.x,sens.position.y+MY*msc,0);mg.position.copy(mgP);mg.scale.setScalar(Math.max(.001,msc));mg.visible=msc>.002;
+ th=thAt(tt);mg.rotation.y=th;mcs=Math.cos(th);msn=Math.sin(th);
+ if(growT<1){growT=Math.min(1,growT+dt0*.45);tubes.forEach(g=>g.setDrawRange(0,Math.floor(g.index.count*growT/6)*6))}
+ lineMat.opacity=.85*(1-.75*sm(p*1.3))*(1-m1);
+ arMat.opacity=(1-sm((p-.8)*2))*growT;
+ /* sensor plane field + measured angle */
+ if(p<3.2){for(let n=0;n<NA;n++){const px=G[n*2],pz=G[n*2+1],[wx,wz]=fieldAt(px,pz),q=Math.hypot(wx,wz)||1,ux=wx/q,uz=wz/q,Lh=.075,o=n*18;
+   const tx=px+ux*Lh,tz=pz+uz*Lh,bx=px-ux*Lh,bz=pz-uz*Lh;
+   ap.set([bx,PY,bz,tx,PY,tz,tx,PY,tz,tx-(ux*ca-uz*sa)*.06,PY,tz-(uz*ca+ux*sa)*.06,tx,PY,tz,tx-(ux*ca+uz*sa)*.06,PY,tz-(uz*ca-ux*sa)*.06],o);
+   const v=.05+.45*Math.pow(lvl(q),1.5);for(let j=0;j<18;j++)ac[o+j]=v}
+  ag.attributes.position.needsUpdate=true;ag.attributes.color.needsUpdate=true;
+  const [wx,wz]=fieldAt(0,0);phiM=Math.atan2(-wz,wx);ar.rotation.y=phiM;
+  const deg=((phiM*180/Math.PI)%360+360)%360;angEl.textContent=deg.toFixed(1)+'°';needle.setAttribute('transform',`rotate(${deg.toFixed(1)} 32 32)`)}
+ frameMat.opacity=.55*sm((p-4.1)*1.6);
+ if(p>1.3&&p<2.7){const cnt=Math.floor((((phiM*180/Math.PI)%360+360)%360)/360*4096)&4095;if(cnt!==lastCnt){lastCnt=cnt;for(let b=0;b<12;b++){const on=(cnt>>(11-b))&1;bitEls[b].className=on?'on':'';bitEls[b].textContent=on}cntEl.textContent=cnt}
+  const A=Math.sin(QN*phiM)>0?1:0,Bq=Math.cos(QN*phiM)>0?1:0;bAEl.textContent=A;bBEl.textContent=Bq}
+ /* morph the particle cloud between chapter a and a+1 */
+ const g0=Math.min(1,growT*1.4);
+ for(let i=0;i<N;i++){shape(a,i,tt,dt,tmpA);if(f>0){shape(a+1,i,tt,dt,tmpB);const w=sm(f*1.15-((i%97)/97)*.15);for(let j=0;j<6;j++)tmpA[j]=lerp(tmpA[j],tmpB[j],w)}
+  pos[i*3]=tmpA[0];pos[i*3+1]=tmpA[1];pos[i*3+2]=tmpA[2];const gl=a===0?g0:1;col[i*3]=tmpA[3]*gl;col[i*3+1]=tmpA[4]*gl;col[i*3+2]=tmpA[5]*gl}
+ pg.attributes.position.needsUpdate=true;pg.attributes.color.needsUpdate=true;
+ r.render(scene,cam)};
+loop();
+};
+
+const go=()=>{if(!window.THREE)return;try{const c=document.createElement('canvas');if(!(c.getContext('webgl')||c.getContext('experimental-webgl')))throw 0;init3D()}catch(e){console.error(e);$('#stage').innerHTML='<div class="nogl">3D needs WebGL</div>'}};
+(document.fonts&&document.fonts.ready?document.fonts.ready:Promise.resolve()).then(go,go);
+}
+</script>
+</body>
+</html>
